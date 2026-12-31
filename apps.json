@@ -1,4 +1,40 @@
 {
   "storeName": "Galaxy Store",
-  "apps": []
+  "storeTagline": {
+    "hi": "हमारे सभी आधिकारिक Android ऐप्स — यहीं से डाउनलोड और अपडेट करें",
+    "en": "All our official Android apps — download and update right here"
+  },
+  "privacyPolicy": {
+    "hi": "Galaxy Store पर मौजूद सभी ऐप्स हमारे आधिकारिक बिल्ड हैं।",
+    "en": "All apps on Galaxy Store are our official direct builds."
+  },
+  "apps": [
+    {
+      "id": "nexa-soundbox",
+      "featured": true,
+      "appName": "NEXA SoundBox",
+      "packageName": "com.nexa.soundbox",
+      "category": "Business",
+      "tagline": {
+        "hi": "तुरंत UPI वॉइस अलर्ट और असली नोटिफ़िकेशन वेरिफ़ायर",
+        "en": "Instant UPI voice alerts & real notification verifier"
+      },
+      "versionName": "1.0.53",
+      "versionCode": 53,
+      "status": "Active",
+      "rolloutPercentage": 100,
+      "githubRepo": "ramkhima051-png/NEXA-SoundBox-",
+      "iconGradient": ["#fbbf24", "#d97706"],
+      "assets": { "iconUrl": "", "screenshots": [] },
+      "compatibility": { "minSdk": 24, "mandatory": false },
+      "distribution": {},
+      "verification": {},
+      "supportedGateways": ["UPI", "PhonePe", "Google Pay", "Paytm", "BHIM"],
+      "requiredPermissions": ["BIND_NOTIFICATION_LISTENER_SERVICE", "POST_NOTIFICATIONS"],
+      "notes": {
+        "hi": ["बैकएंड सिंक और नोटिफ़िकेशन लिसनर स्टेटस में सुधार।"],
+        "en": ["Improved backend sync and Notification Listener reliability."]
+      }
+    }
+  ]
 }
