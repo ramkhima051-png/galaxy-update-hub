@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="NEXA SoundBox का आधिकारिक अपडेट पेज — UPI आवाज़ अलर्ट, नोटिफ़िकेशन वेरिफ़ायर, वर्शन जानकारी और SHA-256 चेक।" />
+  <link rel="canonical" href="https://ramkhima051-png.github.io/galaxy-update-hub/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Galaxy Update Hub — NEXA SoundBox" />
+  <meta property="og:description" content="लेटेस्ट APK वर्शन, SHA-256 वेरिफ़िकेशन और इंस्टॉल गाइड।" />
+  <meta property="og:url" content="https://ramkhima051-png.github.io/galaxy-update-hub/" />
+
+  <title>Galaxy Update Hub — NEXA SoundBox</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --accent:#22c55e; --warn:#f59e0b; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 20px 14px 56px; }
+    .top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: var(--card); padding: 20px; border-radius: 18px; }
+    .icon { width: 72px; height: 72px; border-radius: 18px; background: var(--warn); color: #0f172a; display: grid; place-items: center; flex-shrink: 0; }
+    .meta { flex: 1 1 240px; }
+    h1 { margin: 0 0 6px; font-size: clamp(20px, 4vw, 26px); }
+    .sub { color: #cbd5e1; font-size: 14px; margin: 0 0 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-block; background: var(--accent); color: #052e16; font-weight: 700; text-decoration: none; padding: 11px 18px; border-radius: 12px; border: 0; cursor: pointer; }
+    .btn.sec { background: #334155; color: #f8fafc; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+    .card { background: var(--card); padding: 14px; border-radius: 14px; }
+    .label { color: var(--muted); font-size: 12px; }
+    .val { font-size: 15px; font-weight: 700; margin-top: 4px; word-break: break-word; }
+    .box { background: var(--card); padding: 16px; border-radius: 14px; margin-top: 14px; }
+    .box h2 { margin: 0 0 8px; font-size: 17px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+    .shot { background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 18px; text-align: center; color: #cbd5e1; font-size: 13px; }
+    .note { background: #172554; border: 1px solid #3b82f6; padding: 14px 16px; border-radius: 14px; font-size: 14px; color: #dbeafe; margin-top: 14px; }
+    .err { display: none; background: #451a03; border: 1px solid #f59e0b; color: #fef3c7; padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 13px; }
+    footer { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    footer a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="top" aria-label="ऐप जानकारी">
+      <div class="icon" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+          <path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 16.5 12z" fill="#0f172a"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <h1>NEXA SoundBox</h1>
+        <p class="sub">Galaxy Update Hub • UPI आवाज़ अलर्ट और नोटिफ़िकेशन वेरिफ़ायर</p>
+        <div class="actions">
+          <a id="dlBtn" class="btn" href="https://github.com/ramkhima051-png/NEXA-SoundBox-/releases" target="_blank" rel="noopener" aria-label="NEXA SoundBox APK डाउनलोड करें">
+            APK डाउनलोड करें (<span id="btnVer">v1.0.53</span>)
+          </a>
+          <button id="copyHash" class="btn sec" type="button">SHA-256 कॉपी करें</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="statusMsg" class="err" role="status"></div>
+
+    <section class="stats" aria-label="वर्शन विवरण">
+      <div class="card"><div class="label">वर्शन</div><div id="verVal" class="val">1.0.53</div></div>
+      <div class="card"><div class="label">पैक</div><div class="val">com.nexa.soundbox</div></div>
+      <div class="card"><div class="label">स्टेटस</div><div id="stateVal" class="val">Active</div></div>
+    </section>
+
+    <section class="box">
+      <h2>SHA-256 वेरिफ़िकेशन</h2>
+      <div id="shaVal" class="val">version.json में SHA-256 जोड़ें</div>
+    </section>
+
+    <section class="box">
+      <h2>चेंजलॉग और स्क्रीनशॉट</h2>
+      <ul id="notesList" style="margin: 6px 0 0; padding-left: 18px; color: #cbd5e1;">
+        <li>BackendSync.kt सिंक और Listener स्टेटस सुधार</li>
+      </ul>
+      <div class="shots">
+        <div class="shot">होम स्क्रीन — LIVE मोड</div>
+        <div class="shot">Listener सेटिंग्स — Notification Access</div>
+      </div>
+    </section>
+
+    <section class="note">
+      <strong>इंस्टॉल गाइड:</strong> APK डाउनलोड के बाद फ़ाइल खोलें; ज़रूरत पड़े तो <em>Install unknown apps</em> की अनुमति दें। इंस्टॉल के बाद <strong>Notification Access</strong> में NEXA SoundBox चालू करें।
+    </section>
+
+    <footer>
+      <a href="https://github.com/ramkhima051-png/NEXA-SoundBox-/blob/main/README.md" target="_blank" rel="noopener">Privacy / Docs</a>
+      <a href="https://github.com/ramkhima051-png/NEXA-SoundBox-/issues" target="_blank" rel="noopener">सपोर्ट / बग रिपोर्ट</a>
+      <a href="https://github.com/ramkhima051-png/galaxy-update-hub/releases" target="_blank" rel="noopener">Releases</a>
+    </footer>
+  </main>
+
+  <script>
+    (async () => {
+      const dlBtn = document.getElementById("dlBtn");
+      const btnVer = document.getElementById("btnVer");
+      const verVal = document.getElementById("verVal");
+      const stateVal = document.getElementById("stateVal");
+      const shaVal = document.getElementById("shaVal");
+      const notesList = document.getElementById("notesList");
+      const statusMsg = document.getElementById("statusMsg");
+      const copyBtn = document.getElementById("copyHash");
+
+      let currentSha = "";
+
+      try {
+        const res = await fetch("./version.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("version.json नहीं मिला");
+        const data = await res.json();
+
+        if (data.versionName) {
+          verVal.textContent = data.versionName;
+          btnVer.textContent = "v" + data.versionName.replace(/^v/i, "");
+        }
+        if (data.status) stateVal.textContent = data.status;
+        if (data.apkUrl) {
+          dlBtn.href = data.apkUrl;
+          dlBtn.setAttribute("download", "");
+        }
+        if (data.sha256) {
+          currentSha = data.sha256;
+          shaVal.textContent = data.sha256;
+        }
+        if (Array.isArray(data.notes) && data.notes.length) {
+          notesList.innerHTML = data.notes.map(n => `<li>${String(n).replace(/[<>&]/g, "")}</li>`).join("");
+        }
+      } catch (e) {
+        statusMsg.style.display = "block";
+        statusMsg.textContent = "लाइव version.json लोड नहीं हुआ — फ़ॉलबैक डेटा दिख रहा है।";
+      }
+
+      copyBtn.addEventListener("click", async () => {
+        if (!currentSha) {
+          statusMsg.style.display = "block";
+          statusMsg.textContent = "कॉपी करने के लिए पहले version.json में sha256 भरें।";
+          return;
+        }
+        await navigator.clipboard.writeText(currentSha);
+        copyBtn.textContent = "कॉपी हो गया";
+        setTimeout(() => (copyBtn.textContent = "SHA-256 कॉपी करें"), 1800);
+      });
+    })();
+  </script>
+</body>
+</html>
