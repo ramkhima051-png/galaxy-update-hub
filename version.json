@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.nexa.soundbox",
+  "versionCode": 53,
+  "versionName": "1.0.53",
+  "status": "Active",
+  "rolloutChannel": "stable",
+  "rolloutPercentage": 100,
+  "releaseDate": "2026-12-31T09:07:00+05:30",
+  "cacheControl": {
+    "ttlSeconds": 900,
+    "expiresAt": "2026-12-31T09:22:00+05:30",
+    "etag": ""
+  },
+  "compatibility": {
+    "minSdk": 24,
+    "targetSdk": 35,
+    "abi": "universal",
+    "allowDowngrade": false,
+    "mandatory": false,
+    "minSupportedVersionCode": 52,
+    "deprecatedVersions": [50, 51]
+  },
+  "verification": {
+    "required": true,
+    "checksumAlgorithm": "SHA-256",
+    "fileSizeBytes": 0,
+    "sha256": "",
+    "signatureSha256": "",
+    "releaseNotesSha256": ""
+  },
+  "buildTrace": {
+    "sourceRepo": "ramkhima051-png/NEXA-SoundBox-",
+    "artifactId": "",
+    "workflowRunId": ""
+  },
+  "backendCompatibility": {
+    "baseUrl": "https://nexa-soundbox-production.up.railway.app",
+    "healthEndpoint": "/health",
+    "syncEndpoint": "/api/v1/payments/verify",
+    "minBackendVersion": "1.0.0"
+  },
+  "supportedGateways": [
+    "UPI",
+    "PhonePe",
+    "GooglePay",
+    "Paytm",
+    "BHIM"
+  ],
+  "requiredPermissions": [
+    "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "distribution": {
+    "apkUrl": "https://github.com/ramkhima051-png/NEXA-SoundBox-/releases",
+    "directApkUrl": "",
+    "mirrorUrls": [
+      "https://github.com/ramkhima051-png/galaxy-update-hub/releases"
+    ]
+  },
+  "previousVersion": {
+    "versionCode": 52,
+    "versionName": "1.0.52",
+    "apkUrl": "https://github.com/ramkhima051-png/NEXA-SoundBox-/releases",
+    "directApkUrl": "",
+    "sha256": "",
+    "fileSizeBytes": 0
+  },
+  "changelogUrl": "https://github.com/ramkhima051-png/NEXA-SoundBox-/releases/tag/v1.0.53",
+  "notes": {
+    "hi": [
+      "बैकएंड सिंक और नोटिफ़िकेशन लिसनर स्टेटस में सुधार"
+    ],
+    "en": [
+      "Improved backend sync and notification listener status"
+    ]
+  }
+}
