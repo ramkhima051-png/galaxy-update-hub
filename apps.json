@@ -24,17 +24,55 @@
       "status": "Active",
       "rolloutPercentage": 100,
       "githubRepo": "ramkhima051-png/NEXA-SoundBox-",
-      "iconGradient": ["#fbbf24", "#d97706"],
-      "assets": { "iconUrl": "", "screenshots": [] },
-      "compatibility": { "minSdk": 24, "mandatory": false },
-      "distribution": {},
-      "verification": {},
-      "supportedGateways": ["UPI", "PhonePe", "Google Pay", "Paytm", "BHIM"],
-      "requiredPermissions": ["BIND_NOTIFICATION_LISTENER_SERVICE", "POST_NOTIFICATIONS"],
+      "iconGradient": [
+        "#fbbf24",
+        "#d97706"
+      ],
+      "assets": {
+        "iconUrl": "",
+        "screenshots": []
+      },
+      "compatibility": {
+        "minSdk": 24,
+        "mandatory": false
+      },
+      "distribution": {
+        "localApkPath": "./apks/nexa-soundbox-v1.0.53.apk",
+        "downloadUrl": "https://ramkhima051-png.github.io/galaxy-update-hub/apks/nexa-soundbox-v1.0.53.apk",
+        "fileName": "nexa-soundbox-v1.0.53.apk"
+      },
+      "verification": {
+        "fileSizeBytes": 1368769,
+        "sha256": "46b30d888f2d99fe1fc6150c82856fd40d3d0578937706580e42f7fb4dec2d76"
+      },
+      "supportedGateways": [
+        "UPI",
+        "PhonePe",
+        "Google Pay",
+        "Paytm",
+        "BHIM"
+      ],
+      "requiredPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.WAKE_LOCK",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "com.nexa.soundbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
       "notes": {
-        "hi": ["बैकएंड सिंक और नोटिफ़िकेशन लिसनर स्टेटस में सुधार।"],
-        "en": ["Improved backend sync and Notification Listener reliability."]
-      }
+        "hi": [
+          "बैकएंड सिंक और नोटिफ़िकेशन लिसनर स्टेटस में सुधार।"
+        ],
+        "en": [
+          "Improved backend sync and Notification Listener reliability."
+        ]
+      },
+      "releaseDate": "2026-12-30"
     }
   ]
 }
