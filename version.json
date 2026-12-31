@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "com.nexa.soundbox",
-  "versionCode": 53,
-  "versionName": "1.0.53",
+  "versionCode": 61,
+  "versionName": "1.0.61",
   "status": "Active",
   "rolloutChannel": "stable",
   "rolloutPercentage": 100,
-  "releaseDate": "2026-12-30",
+  "releaseDate": "2026-12-31",
   "cacheControl": {
     "ttlSeconds": 900,
     "expiresAt": "2026-12-31T09:22:00+05:30",
@@ -27,8 +27,8 @@
   "verification": {
     "required": true,
     "checksumAlgorithm": "SHA-256",
-    "fileSizeBytes": 1368769,
-    "sha256": "46b30d888f2d99fe1fc6150c82856fd40d3d0578937706580e42f7fb4dec2d76",
+    "fileSizeBytes": 2277049,
+    "sha256": "96685e3e54b47c8af45aff06b70ba8acb486b85455ba3e5a2b928d27369cccf3",
     "signatureSha256": "",
     "releaseNotesSha256": ""
   },
@@ -56,7 +56,7 @@
   ],
   "distribution": {
     "apkUrl": "https://github.com/ramkhima051-png/NEXA-SoundBox-/releases",
-    "directApkUrl": "https://ramkhima051-png.github.io/galaxy-update-hub/apks/nexa-soundbox-v1.0.53.apk",
+    "directApkUrl": "https://ramkhima051-png.github.io/galaxy-update-hub/apks/nexa-soundbox-v1.0.61.apk",
     "mirrorUrls": [
       "https://github.com/ramkhima051-png/galaxy-update-hub/releases"
     ]
