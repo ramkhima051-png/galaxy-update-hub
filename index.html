@@ -205,4 +205,222 @@
       <section class="section">
         <h2 id="faqTitle"></h2>
         <details class="faq"><summary id="q1"></summary><p id="a1"></p></details>
-        <details class="faq"><summary id="q
+        <details class="faq"><summary id="q2"></summary><p id="a2"></p></details>
+        <details class="faq"><summary id="q3"></summary><p id="a3"></p></details>
+      </section>
+      <footer>
+        <button id="openPrivacyBtn" class="link-btn" type="button">Privacy Policy</button>
+        <button id="openChangelogBtn" class="link-btn" type="button">Changelog</button>
+      </footer>
+    </div>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <div class="modal-head"><h3 id="modalTitle">Info</h3><button id="modalCloseBtn" class="pill-btn" type="button"></button></div>
+      <div id="modalBody" class="modal-body"></div>
+      <img id="modalImg" class="lb-img hidden" alt="" />
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ANDROID_MAP={21:"5.0",22:"5.1",23:"6.0",24:"7.0",25:"7.1",26:"8.0",27:"8.1",28:"9",29:"10",30:"11",31:"12",32:"12L",33:"13",34:"14",35:"15",36:"16"};
+    const MAX_IN_MEMORY_BYTES=25*1024*1024, CHUNK_STALL_MS=15000;
+    const IS_WEBVIEW=/\b(wv|FBAN|FBAV|Instagram|WhatsApp|Telegram|Snapchat|Twitter|Line|MicroMessenger|GSA)\b|;\s*wv\)/i.test(navigator.userAgent||"");
+    const BASE_DIR_URL=(()=>{if(!location.protocol.startsWith("http"))return"https://ramkhima051-png.github.io/galaxy-update-hub/";let p=location.pathname;if(/\.html?$/i.test(p))p=p.replace(/[^/]+$/,"");else if(!p.endsWith("/"))p+="/";return location.origin+p;})();
+    const TEXT={
+      hi:{lang:"English",back:"← स्टोर",search:"ऐप्स और अपडेट खोजें...",all:"सभी",allApps:"सभी आधिकारिक ऐप्स",featured:"मुख्य ऐप • FEATURED",open:"खोलें",noAppsSearch:"इस खोज के लिए कोई ऐप नहीं मिला।",noAppsLoad:"ऐप लिस्ट लोड नहीं हो सकी — पुनः प्रयास करें।",appNotFound:"वह ऐप नहीं मिला — स्टोर होम खोला गया।",retry:"पुनः प्रयास",storeLoadErr:"स्टोर डेटा लोड नहीं हो सका ({detail})।",storeQrHeading:"स्टोर का QR कोड शेयर करें",storeQrDesc:"किसी भी फ़ोन से स्कैन करके सीधे Galaxy Store खोलें।",qrTooLong:"लिंक लंबा होने से QR नहीं बना — नीचे से कॉपी करें।",copyLink:"लिंक कॉपी करें",freeChip:"मुफ़्त • विज्ञापन नहीं",mandatory:"अनिवार्य अपडेट",updatedPrefix:"अपडेट: ",install:"Install",downloading:"डाउनलोड हो रहा है...",verifying:"SHA-256 जाँच...",saved:"डाउनलोड पूरा हुआ ✓",savedVerified:"सत्यापित और सेव ✓",streaming:"सीधा डाउनलोड शुरू ✓",directSaveAgain:"फ़ाइल दोबारा सेव करें",cancel:"रद्द करें",copied:"कॉपी हो गया!",copyFail:"कॉपी नहीं हो सका।",paused:"डाउनलोड बंद",notDeployed:"APK उपलब्ध नहीं",close:"बंद करें",mVer:"वर्शन",mSize:"APK साइज़",mStatus:"स्टेटस",mRoll:"रोलआउट",gwTitle:"सपोर्टेड सेवाएँ",featTitle:"प्रीव्यू और फ़ीचर्स",notesTitle:"इस अपडेट में क्या नया है",prevVerTitle:"पिछला वर्शन",prevVerPrefix:"पिछला स्थिर वर्शन: v",verifyTitle:"डेटा सुरक्षा और वेरिफ़िकेशन",permLabel:"ज़रूरी अनुमतियाँ",shaPending:"बोट के बाद SHA-256 जुड़ेगा",appQrHeading:"इस ऐप का QR कोड",appQrTitle:"दूसरे फ़ोन पर खोलें",appQrDesc:"स्कैन करके सीधे यह ऐप खोलें।",faqTitle:"FAQ",q1:"Play Protect चेतावनी आए तो?",a1:"“More details → Install anyway” चुनें।",q2:"इंस्टॉल कैसे करें?",a2:"डाउनलोड फ़ाइल पर टैप करें।",q3:"बैकग्राउंड में बंद हो जाए तो?",a3:"Battery को Unrestricted करें।",bannerPaused:"डाउनलोड रोका गया है ({detail})।",bannerMandatory:"अनिवार्य अपडेट — v{detail} इंस्टॉल करें।",missingLocal:"APK अभी डिप्लॉय नहीं हुआ है।",doneMsg:"APK सेव हो गया है।",doneVerifiedMsg:"SHA-256 सत्यापित ✓ APK सेव हो गया है।",streamMsg:"सीधा डाउनलोड शुरू किया गया है।",shaMismatch:"SHA-256 मेल नहीं खाया! फ़ाइल ब्लॉक की गई।",dlStalled:"नेटवर्क अटक गया — पुनः प्रयास करें।",dlErr:"डाउनलोड फेल ({detail})।",imgBroken:"इमेज लोड नहीं हुई"},
+      en:{lang:"हिंदी",back:"← Store",search:"Search apps & updates...",all:"All",allApps:"All Official Apps",featured:"FEATURED APP",open:"Open",noAppsSearch:"No apps matched your search.",noAppsLoad:"Could not load catalog — retry.",appNotFound:"App not found — showing store home.",retry:"Retry",storeLoadErr:"Catalog load failed ({detail}).",storeQrHeading:"Share Store QR Code",storeQrDesc:"Scan with any phone camera to open Galaxy Store.",qrTooLong:"URL too long for QR — copy below.",copyLink:"Copy Link",freeChip:"Free • No ads",mandatory:"Mandatory Update",updatedPrefix:"Updated: ",install:"Install",downloading:"Downloading...",verifying:"Verifying SHA-256...",saved:"Downloaded ✓",savedVerified:"Verified & Saved ✓",streaming:"Direct download started ✓",directSaveAgain:"Save Again",cancel:"Cancel",copied:"Copied!",copyFail:"Copy failed.",paused:"Downloads Paused",notDeployed:"APK Not Deployed",close:"Close",mVer:"Version",mSize:"APK Size",mStatus:"Status",mRoll:"Rollout",gwTitle:"Supported Services",featTitle:"Preview & Features",notesTitle:"What's new",prevVerTitle:"Previous Version",prevVerPrefix:"Previous stable version: v",verifyTitle:"Data safety & verification",permLabel:"Required Permissions",shaPending:"SHA-256 fills after bot run",appQrHeading:"Direct App QR Code",appQrTitle:"Open on another phone",appQrDesc:"Scan to open this app directly.",faqTitle:"FAQ",q1:"Play Protect warning?",a1:"Tap More details → Install anyway.",q2:"How to install?",a2:"Tap the downloaded APK.",q3:"Stops in background?",a3:"Set Battery to Unrestricted.",bannerPaused:"Downloads paused ({detail}).",bannerMandatory:"Mandatory update — install v{detail}.",missingLocal:"APK not deployed yet.",doneMsg:"APK saved.",doneVerifiedMsg:"SHA-256 verified ✓ APK saved.",streamMsg:"Direct download started.",shaMismatch:"SHA-256 mismatch! Blocked.",dlStalled:"Download stalled — retry.",dlErr:"Download failed ({detail}).",imgBroken:"Image unavailable"}
+    };
+    const $=id=>document.getElementById(id), normVer=v=>String(v||"").trim().replace(/^v/i,"");
+    let lang=(()=>{try{const v=localStorage.getItem("galaxy_store_lang");return(v==="en"||v==="hi")?v:"hi";}catch{return"hi";}})();
+    let catalog={storeName:"Galaxy Store",apps:[]}, isCatalogLoading=true, catalogAbort=null, activeCat="__ALL__", query="", activeApp=null, dlAbort=null, dlState="idle", cachedBlob={appId:"",blobUrl:"",fileName:""}, storeErrDetail="", detailBannerState=null, storeCardRefs=[], heroRefs=null, mediaRefs=[], modalKind="", lastFocusedEl=null, toastT=null;
+    const pick=v=>(v&&typeof v==="object")?String(v[lang]??v.hi??v.en??""):String(v??"");
+    const fmtBytes=b=>(!Number.isFinite(b)||b<=0)?"—":(b>=1048576?(b/1048576).toFixed(2)+" MB":Math.max(1,Math.round(b/1024))+" KB");
+    const fmtSdk=sdk=>!sdk?"Android 7.0+":(ANDROID_MAP[sdk]?`Android ${ANDROID_MAP[sdk]}+`:`API ${sdk}+`);
+    const fmtDate=str=>{if(typeof str!=="string"||!str.trim())return"";const s=str.trim(),m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s),dt=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(s);if(Number.isNaN(dt.getTime()))return s;try{return new Intl.DateTimeFormat(lang==="hi"?"hi-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"}).format(dt);}catch{return s;}};
+    const safeUrl=val=>{if(typeof val!=="string"||!val.trim()||/^(javascript|data|vbscript|file):/i.test(val.trim()))return"";try{const u=new URL(val.trim(),BASE_DIR_URL);return(u.protocol==="https:"||u.protocol==="http:")?u.href:"";}catch{return"";}};
+    const validHex=(c,fb)=>(typeof c==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(c.trim()))?c.trim():fb;
+    const showToast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);};
+    const revokeCachedBlob=()=>{if(cachedBlob.blobUrl){URL.revokeObjectURL(cachedBlob.blobUrl);cachedBlob={appId:"",blobUrl:"",fileName:""};}};
+    async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch{}}try{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";document.body.appendChild(ta);ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,text.length);const ok=document.execCommand("copy");document.body.removeChild(ta);return ok;}catch{return false;}}
+    async function computeSha256Hex(bytes){if(!window.crypto?.subtle)return"";const h=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join("");}
+    const LocalQR=(()=>{const EXP=new Uint8Array(512),LOG=new Uint8Array(256);for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d;}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];const gfMul=(a,b)=>(a&&b)?EXP[LOG[a]+LOG[b]]:0;const VERS=[[1,21,19,1,19,7,[]],[2,25,34,1,34,10,[6,18]],[3,29,55,1,55,15,[6,22]],[4,33,80,1,80,20,[6,26]],[5,37,108,1,108,26,[6,30]],[6,41,136,2,68,18,[6,34]],[7,45,156,2,78,20,[6,22,38]],[8,49,194,2,97,24,[6,24,42]],[9,53,232,2,116,30,[6,26,46]]];function rsRem(d,e){let g=[1];for(let i=0;i<e;i++){const n=new Array(g.length+1).fill(0),f=EXP[i];for(let j=0;j<g.length;j++){n[j]^=g[j];n[j+1]^=gfMul(g[j],f);}g=n;}const r=new Uint8Array(e);for(let i=0;i<d.length;i++){const c=d[i]^r[0];for(let j=0;j<e-1;j++)r[j]=r[j+1]^gfMul(g[j+1],c);r[e-1]=gfMul(g[e],c);}return r;}function fmtBits(m){const d=(1<<3)|m;let r=d<<10;for(let i=4;i>=0;i--)if(r&(1<<(i+10)))r^=0x537<<i;return((d<<10)|r)^0x5412;}function verBits(v){let r=v<<12;for(let i=5;i>=0;i--)if(r&(1<<(i+12)))r^=0x1f25<<i;return(v<<12)|r;}function mBit(m,r,c){return[r+c&1,r&1,c%3===0,(r+c)%3===0,(Math.floor(r/2)+Math.floor(c/3))%2===0,(r*c%2)+(r*c%3)===0,((r*c%2)+(r*c%3))%2===0,((r+c&1)+(r*c%3))%2===0][m];}function penalty(g,N){let sc=0,dk=0;for(let r=0;r<N;r++){let rr=1,rc=1;for(let c=0;c<N;c++){if(g[r][c])dk++;if(c>0){if(g[r][c]===g[r][c-1])rr++;else{if(rr>=5)sc+=3+rr-5;rr=1;}if(g[c][r]===g[c-1][r])rc++;else{if(rc>=5)sc+=3+rc-5;rc=1;}}if(r<N-1&&c<N-1){const s=g[r][c]+g[r][c+1]+g[r+1][c]+g[r+1][c+1];if(s===0||s===4)sc+=3;}}if(rr>=5)sc+=3+rr-5;if(rc>=5)sc+=3+rc-5;}return sc+Math.floor(Math.abs(Math.round(dk*100/(N*N))-50)/5)*10;}function draw(canvas,fbEl,text){const bytes=Array.from(new TextEncoder().encode(text));const spec=VERS.find(v=>bytes.length<=v[2]-2);if(!spec||!canvas){if(canvas)canvas.classList.add("hidden");if(fbEl){fbEl.textContent=TEXT[lang].qrTooLong;fbEl.classList.remove("hidden");}return;}canvas.classList.remove("hidden");if(fbEl)fbEl.classList.add("hidden");const[ver,N,totalData,blocks,dpb,epb,aligns]=spec,bits=[],push=(v,l)=>{for(let i=l-1;i>=0;i--)bits.push((v>>i)&1);};push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));for(let i=0;i<4&&bits.length<totalData*8;i++)bits.push(0);while(bits.length%8)bits.push(0);const db=[];for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];db.push(v);}for(let p=0;db.length<totalData;p++)db.push(p%2?0x11:0xec);const dB=[],eB=[];for(let b=0;b<blocks;b++){const sl=db.slice(b*dpb,(b+1)*dpb);dB.push(sl);eB.push(rsRem(sl,epb));}const st=[];for(let i=0;i<dpb;i++)for(let b=0;b<blocks;b++)for(let k=7;k>=0;k--)st.push((dB[b][i]>>k)&1);for(let i=0;i<epb;i++)for(let b=0;b<blocks;b++)for(let k=7;k>=0;k--)st.push((eB[b][i]>>k)&1);const base=Array.from({length:N},()=>new Uint8Array(N)),func=Array.from({length:N},()=>new Uint8Array(N)),setF=(r,c,v)=>{if(r>=0&&r<N&&c>=0&&c<N){base[r][c]=v?1:0;func[r][c]=1;}};const finder=(r0,c0)=>{for(let dr=-1;dr<=7;dr++)for(let dc=-1;dc<=7;dc++){const ins=dr>=0&&dr<=6&&dc>=0&&dc<=6;setF(r0+dr,c0+dc,ins&&(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4)));}};finder(0,0);finder(0,N-7);finder(N-7,0);for(let i=8;i<N-8;i++){setF(6,i,i%2===0);setF(i,6,i%2===0);}for(const ar of aligns)for(const ac of aligns){if((ar<9&&ac<9)||(ar<9&&ac>=N-8)||(ar>=N-8&&ac<9))continue;for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)setF(ar+dr,ac+dc,Math.max(Math.abs(dr),Math.abs(dc))!==1);}for(let i=0;i<=8;i++)if(i!==6){setF(8,i,0);setF(i,8,0);}for(let i=N-8;i<N;i++){setF(8,i,0);setF(i,8,0);}setF(N-8,8,1);if(ver>=7){const vb=verBits(ver);for(let k=0;k<18;k++){const b=(vb>>k)&1,r1=N-11+(k%3),c1=Math.floor(k/3);setF(r1,c1,b);setF(c1,r1,b);}}let bi=0,up=true;for(let col=N-1;col>=1;col-=2){if(col===6)col=5;for(let i=0;i<N;i++){const r=up?N-1-i:i;for(let dx=0;dx<2;dx++){const c=col-dx;if(!func[r][c])base[r][c]=bi<st.length?st[bi++]:0;}}up=!up;}let best=null,bestSc=Infinity;for(let m=0;m<8;m++){const g=base.map((row,r)=>row.map((v,c)=>(!func[r][c]&&mBit(m,r,c))?v^1:v)),fb=fmtBits(m),bit=i=>(fb>>i)&1;[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]].forEach(([r,c],i)=>{g[r][c]=bit(14-i);});for(let i=0;i<7;i++)g[N-1-i][8]=bit(14-i);for(let i=0;i<8;i++)g[8][N-8+i]=bit(7-i);const sc=penalty(g,N);if(sc<bestSc){bestSc=sc;best=g;}}const dpr=Math.min(window.devicePixelRatio||1,3),cssSize=132,px=Math.round(cssSize*dpr);canvas.width=px;canvas.height=px;const quiet=4,total=N+quiet*2,scale=px/total,ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,px,px);ctx.fillStyle="#0b111e";for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(best[r][c])ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale+0.35,scale+0.35);}return{draw};})();
+
+    function fillIconBox(box,app){box.replaceChildren();const a=Array.isArray(app.iconGradient)?app.iconGradient:[];box.style.background=`linear-gradient(145deg,${validHex(a[0],"#05a677")},${validHex(a[1],"#01875f")})`;const l=document.createElement("span");l.textContent=(app.appName||"A").trim().charAt(0).toUpperCase();box.appendChild(l);const u=safeUrl(app.assets?.iconUrl);if(u){const img=document.createElement("img");img.src=u;img.alt=app.appName||"Icon";img.loading="lazy";img.onload=()=>{l.style.display="none";img.classList.add("loaded");};img.onerror=()=>img.remove();box.appendChild(img);}}
+    function setDetailBanner(cls,key,detail="",directHref="",fileName=""){detailBannerState=key?{cls,key,detail,directHref,fileName}:null;renderDetailBanner();}
+    function renderDetailBanner(){const b=$("detailBanner"),txt=$("detailBannerText"),link=$("detailDirectSave");if(!detailBannerState){b.className="banner";txt.textContent="";link.classList.add("hidden");return;}const t=TEXT[lang];txt.textContent=(t[detailBannerState.key]||"").replace("{detail}",detailBannerState.detail||"");b.className="banner "+detailBannerState.cls;if(detailBannerState.directHref){link.href=detailBannerState.directHref;link.download=detailBannerState.fileName||"";link.textContent=t.directSaveAgain;link.classList.remove("hidden");}else link.classList.add("hidden");}
+    function renderStoreBanner(){const b=$("storeBanner");if(!storeErrDetail){b.className="banner";return;}$("storeBannerText").textContent=TEXT[lang].storeLoadErr.replace("{detail}",storeErrDetail);$("storeRetryBtn").textContent=TEXT[lang].retry;b.className="banner warn";}
+
+    function applyStaticI18n(){const t=TEXT[lang];document.documentElement.lang=lang;$("langBtn").textContent=t.lang;$("backBtn").textContent=t.back;$("searchInput").placeholder=t.search;$("allAppsTitle").textContent=t.allApps;$("storeQrHeading").textContent=t.storeQrHeading;$("storeQrDesc").textContent=t.storeQrDesc;$("copyStoreLinkBtn").textContent=t.copyLink;$("freeChip").textContent=t.freeChip;$("mandatoryChip").textContent=t.mandatory;$("cancelDlBtn").textContent=t.cancel;$("verSub").textContent=t.mVer;$("sizeSub").textContent=t.mSize;$("statusSub").textContent=t.mStatus;$("rollSub").textContent=t.mRoll;$("gwTitle").textContent=t.gwTitle;$("featTitle").textContent=t.featTitle;$("notesTitle").textContent=t.notesTitle;$("prevVerTitle").textContent=t.prevVerTitle;$("appQrHeading").textContent=t.appQrHeading;$("appQrTitle").textContent=t.appQrTitle;$("appQrDesc").textContent=t.appQrDesc;$("copyAppLinkBtn").textContent=t.copyLink;$("verifyTitle").textContent=t.verifyTitle;$("permLabel").textContent=t.permLabel;$("faqTitle").textContent=t.faqTitle;$("q1").textContent=t.q1;$("a1").textContent=t.a1;$("q2").textContent=t.q2;$("a2").textContent=t.a2;$("q3").textContent=t.q3;$("a3").textContent=t.a3;$("modalCloseBtn").textContent=t.close;renderStoreBanner();renderDetailBanner();}
+
+    function buildStoreDomOnce(){
+      $("storeTitle").textContent=catalog.storeName||"Galaxy Store";
+      const catBar=$("catBar");catBar.replaceChildren();
+      ["__ALL__",...new Set(catalog.apps.map(a=>a.category||"Apps"))].forEach(c=>{const b=document.createElement("button");b.type="button";b.dataset.cat=c;b.className="cat-pill"+(activeCat===c?" active":"");b.onclick=()=>{activeCat=c;filterStoreView();};catBar.appendChild(b);});
+      const heroWrap=$("heroWrap");heroWrap.replaceChildren();heroRefs=null;
+      const feat=catalog.apps.find(a=>a.featured)||catalog.apps[0];
+      if(feat){const card=document.createElement("div");card.className="hero-card";card.setAttribute("role","button");card.tabIndex=0;const ic=document.createElement("div");ic.className="app-icon";fillIconBox(ic,feat);const info=document.createElement("div");info.style.flex="1 1 200px";const badge=document.createElement("span");badge.className="hero-badge";const ttl=document.createElement("div");ttl.style.cssText="font-size:21px;font-weight:800;";ttl.textContent=feat.appName;const sub=document.createElement("div");sub.style.cssText="font-size:13px;color:var(--muted);margin:4px 0 10px;";const cta=document.createElement("span");cta.className="open-pill";info.append(badge,ttl,sub,cta);card.append(ic,info);const go=()=>openApp(feat.id,true);card.onclick=go;card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};heroWrap.appendChild(card);heroRefs={app:feat,card,badge,sub,cta};}
+      const grid=$("appsGrid");grid.replaceChildren();storeCardRefs=[];
+      catalog.apps.forEach(app=>{
+        const card=document.createElement("div");card.className="app-card";card.setAttribute("role","button");card.tabIndex=0;
+        const ic=document.createElement("div");ic.className="card-icon";fillIconBox(ic,app);
+        const body=document.createElement("div");body.className="card-body";
+        const n=document.createElement("div");n.className="card-name";n.textContent=app.appName;
+        const m=document.createElement("div");m.className="card-meta";m.textContent=`${app.category||"App"} • v${normVer(app.versionName)} • ${fmtBytes(app.verification?.fileSizeBytes)}`;
+        const tg=document.createElement("div");tg.className="card-tag";body.append(n,m,tg);
+        const pill=document.createElement("span");pill.className="open-pill";card.append(ic,body,pill);
+        const go=()=>openApp(app.id,true);card.onclick=go;card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
+        grid.appendChild(card);
+        const hay=`${app.appName||""} ${app.packageName||""} ${app.category||""} ${app.tagline?.hi||""} ${app.tagline?.en||""} ${typeof app.tagline==="string"?app.tagline:""}`.toLowerCase();
+        storeCardRefs.push({app,card,tg,pill,hay});
+      });
+      updateStoreTextsAndFilter();
+    }
+
+    function updateStoreTextsAndFilter(){
+      const t=TEXT[lang];$("storeTaglineText").textContent=pick(catalog.storeTagline)||t.storeQrDesc;
+      if(!activeApp)document.title=`${catalog.storeName||"Galaxy Store"} — Official App Hub`;
+      $("catBar").querySelectorAll(".cat-pill").forEach(b=>b.textContent=b.dataset.cat==="__ALL__"?t.all:b.dataset.cat);
+      if(heroRefs){heroRefs.badge.textContent=t.featured;heroRefs.sub.textContent=pick(heroRefs.app.tagline);heroRefs.cta.textContent=`${t.install} (v${normVer(heroRefs.app.versionName)})`;}
+      storeCardRefs.forEach(r=>{r.tg.textContent=pick(r.app.tagline);r.pill.textContent=t.open;r.hay=`${r.app.appName||""} ${r.app.packageName||""} ${r.app.category||""} ${r.app.tagline?.hi||""} ${r.app.tagline?.en||""} ${typeof r.app.tagline==="string"?r.app.tagline:""}`.toLowerCase();});
+      filterStoreView();
+    }
+
+    function filterStoreView(){
+      const t=TEXT[lang];$("catBar").querySelectorAll(".cat-pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===activeCat));
+      $("appsSkeleton").classList.toggle("hidden",!isCatalogLoading);
+      if(isCatalogLoading){$("appsGrid").classList.add("hidden");$("appsEmptyState").classList.add("hidden");return;}
+      const q=query.trim().toLowerCase();
+      if(heroRefs)heroRefs.card.classList.toggle("hidden",Boolean(q)||activeCat!=="__ALL__");
+      let vis=0;
+      storeCardRefs.forEach(r=>{const show=(activeCat==="__ALL__"||(r.app.category||"Apps")===activeCat)&&(!q||r.hay.includes(q));r.card.classList.toggle("hidden",!show);if(show)vis++;});
+      $("appsCount").textContent=String(vis);
+      if(vis>0){$("appsGrid").classList.remove("hidden");$("appsEmptyState").classList.add("hidden");}
+      else{$("appsGrid").classList.add("hidden");$("appsEmptyState").classList.remove("hidden");const fail=Boolean(storeErrDetail&&!catalog.apps.length);$("appsEmptyText").textContent=fail?t.noAppsLoad:t.noAppsSearch;$("appsEmptyRetryBtn").textContent=t.retry;$("appsEmptyRetryBtn").classList.toggle("hidden",!fail);}
+    }
+
+    function buildMediaCardsOnce(app){
+      mediaRefs=[];const list=$("featList");list.replaceChildren();
+      const shots=(app.assets?.screenshots||[]).filter(s=>s&&safeUrl(s.url)), feats=app.features||[];
+      const items=shots.length?shots:feats;
+      if(!items.length){$("featSec").classList.add("hidden");return;}
+      items.forEach((s,i)=>{
+        const d=document.createElement("div");d.className="shot";
+        let btn=null,img=null,broken=false;
+        if(shots.length){btn=document.createElement("button");btn.type="button";btn.className="shot-media";img=document.createElement("img");img.src=safeUrl(s.url);img.loading="lazy";img.onerror=()=>{broken=true;btn.textContent=TEXT[lang].imgBroken;btn.disabled=true;};btn.onclick=()=>{if(!broken)openModal(pick(s.title)||`Screenshot ${i+1}`,"",img.src,"image");};btn.appendChild(img);d.appendChild(btn);}
+        const badgeEl=s.badge?document.createElement("span"):null;if(badgeEl){badgeEl.className="shot-badge";d.appendChild(badgeEl);}
+        const titleEl=document.createElement("div");titleEl.className="shot-title";d.appendChild(titleEl);
+        const descEl=s.desc?document.createElement("div"):null;if(descEl){descEl.className="shot-copy";d.appendChild(descEl);}
+        list.appendChild(d);mediaRefs.push({data:s,i,btn,img,isBroken:()=>broken,badgeEl,titleEl,descEl});
+      });
+      $("featSec").classList.remove("hidden");updateMediaTextsOnly();
+    }
+    function updateMediaTextsOnly(){const t=TEXT[lang];mediaRefs.forEach(r=>{const title=pick(r.data.title)||`Screenshot ${r.i+1}`;if(r.img)r.img.alt=title;if(r.btn&&r.isBroken())r.btn.textContent=t.imgBroken;if(r.badgeEl)r.badgeEl.textContent=pick(r.data.badge)||"FEATURE";if(r.titleEl)r.titleEl.textContent=title;if(r.descEl)r.descEl.textContent=pick(r.data.desc);});}
+    function getSameOriginApkUrl(app){const raw=app?.distribution?.localApkPath||"";if(!raw)return"";try{const u=new URL(raw,BASE_DIR_URL);return u.origin===location.origin?u.href:"";}catch{return"";}}
+    function getBlockInfo(app){const s=String(app?.status||"Active").trim(),r=typeof app?.rolloutPercentage==="number"?app.rolloutPercentage:100,b=/^(paused|maintenance|disabled|revoked|stopped|deprecated)$/i.test(s)||r<=0;return{blocked:b,reason:r<=0?"Rollout: 0%":`Status: ${s}`};}
+    function applyDefaultDetailBanner(app){const blk=getBlockInfo(app);if(blk.blocked)setDetailBanner("err","bannerPaused",blk.reason);else if(!getSameOriginApkUrl(app))setDetailBanner("warn","missingLocal");else if(app.compatibility?.mandatory)setDetailBanner("warn","bannerMandatory",normVer(app.versionName));else setDetailBanner("","");}
+
+    function updateDetailTexts(){
+      if(!activeApp)return;const app=activeApp,t=TEXT[lang],ver=normVer(app.versionName);
+      document.title=`${app.appName} — ${catalog.storeName||"Galaxy Store"}`;
+      $("dateChip").textContent=app.releaseDate?t.updatedPrefix+fmtDate(app.releaseDate):"";$("dateChip").classList.toggle("hidden",!app.releaseDate);
+      const sha=(app.verification?.sha256||"").trim(),hasSha=/^[a-fA-F0-9]{64}$/.test(sha);
+      $("shaValue").textContent=hasSha?sha:t.shaPending;$("copyShaBtn").disabled=!hasSha;
+      if(dlState==="idle"){const blk=getBlockInfo(app),hasApk=Boolean(getSameOriginApkUrl(app));$("installBtn").disabled=blk.blocked||!hasApk;$("dlText").textContent=blk.blocked?t.paused:(!hasApk?t.notDeployed:`${t.install} (v${ver})`);}
+      else $("dlText").textContent={verifying:t.verifying,done:t.saved,doneVerified:t.savedVerified,streaming:t.streaming}[dlState]||t.downloading;
+      const notes=Array.isArray(app.notes?.[lang])&&app.notes[lang].length?app.notes[lang]:(app.notes?.en||app.notes?.hi||[]);
+      $("notesList").replaceChildren(...notes.map(n=>{const li=document.createElement("li");li.textContent=n;return li;}));
+      const pv=normVer(app.previousVersion?.versionName);$("prevVerText").textContent=t.prevVerPrefix+pv;$("prevVerSec").classList.toggle("hidden",!pv);
+      updateMediaTextsOnly();renderDetailBanner();
+      if(!$("modalOverlay").classList.contains("hidden")){if(modalKind==="privacy")$("modalBody").textContent=pick(catalog.privacyPolicy)||"Official Galaxy Store builds.";else if(modalKind==="changelog")$("modalBody").textContent=notes.map(x=>"• "+x).join("\n")||"Stable release.";}
+    }
+    function resetInstallBtn(){dlState="idle";$("installBtn").className="install-btn";$("dlFill").style.width="0%";$("cancelDlBtn").classList.add("hidden");updateDetailTexts();}
+
+    function openApp(id,push){
+      const app=catalog.apps.find(a=>a.id===id);
+      if(!app){if(location.search){history.replaceState({},"",location.pathname);showToast(TEXT[lang].appNotFound);}showHome(false);return;}
+      if(dlAbort){dlAbort.abort();dlAbort=null;}
+      if(cachedBlob.appId&&cachedBlob.appId!==id)revokeCachedBlob();
+      activeApp=app;$("storeView").classList.add("hidden");$("detailView").classList.remove("hidden");$("backBtn").classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+      if(push&&history.pushState)history.pushState({appId:id},"",`?app=${encodeURIComponent(id)}`);
+      fillIconBox($("appIconBox"),app);$("appName").textContent=app.appName;$("pkgName").textContent=`${app.packageName} • Verified Direct Build`;
+      $("catChip").textContent=app.category||"App";$("sdkChip").textContent=fmtSdk(app.compatibility?.minSdk);$("mandatoryChip").classList.toggle("hidden",!app.compatibility?.mandatory);
+      $("verM").textContent=normVer(app.versionName)||"—";$("sizeM").textContent=fmtBytes(app.verification?.fileSizeBytes);$("statusM").textContent=app.status||"Active";$("rollM").textContent=(app.rolloutPercentage??100)+"%";
+      const gws=app.supportedGateways||[];$("gwList").replaceChildren(...gws.map(g=>{const s=document.createElement("span");s.className="upi-badge";s.textContent=g;return s;}));$("gwSec").classList.toggle("hidden",!gws.length);
+      const perms=app.requiredPermissions||[];$("permValue").textContent=perms.map(p=>String(p).split(".").pop()).join(", ");$("permCard").classList.toggle("hidden",!perms.length);
+      buildMediaCardsOnce(app);LocalQR.draw($("appQrCanvas"),$("appQrFallback"),`${BASE_DIR_URL}?app=${encodeURIComponent(app.id)}`);
+      applyDefaultDetailBanner(app);resetInstallBtn();
+    }
+    function showHome(push){if(dlAbort){dlAbort.abort();dlAbort=null;}activeApp=null;dlState="idle";$("detailView").classList.add("hidden");$("storeView").classList.remove("hidden");$("backBtn").classList.add("hidden");if(push&&history.pushState&&location.search)history.pushState({},"",location.pathname);updateStoreTextsAndFilter();}
+    function triggerAnchorDownload(href,fileName){const a=document.createElement("a");a.href=href;a.download=fileName;document.body.appendChild(a);a.click();a.remove();}
+    function readWithStallTimeout(reader,ms,ctrl){let t;return new Promise((res,rej)=>{t=setTimeout(()=>{const e=new DOMException("Stalled","TimeoutError");try{ctrl.abort(e);}catch{}try{reader.cancel(e).catch(()=>{});}catch{}rej(e);},ms);reader.read().then(v=>{clearTimeout(t);res(v);},e=>{clearTimeout(t);rej(e);});});}
+
+    async function startInPageDownload(){
+      if(!activeApp||dlAbort)return;const app=activeApp;if(getBlockInfo(app).blocked)return;
+      const href=getSameOriginApkUrl(app);if(!href){setDetailBanner("warn","missingLocal");return;}
+      const fileName=app.distribution?.fileName||`${app.id}-v${normVer(app.versionName)}.apk`;
+      if((dlState==="done"||dlState==="doneVerified")&&cachedBlob.appId===app.id&&cachedBlob.blobUrl){triggerAnchorDownload(cachedBlob.blobUrl,cachedBlob.fileName);showToast(TEXT[lang].saved);return;}
+      const knownSize=Number(app.verification?.fileSizeBytes||0);
+      if(IS_WEBVIEW||knownSize>MAX_IN_MEMORY_BYTES){
+        try{const head=await fetch(href,{method:"HEAD",cache:"no-store"});if(!head.ok)throw new Error("HTTP "+head.status);}catch(e){setDetailBanner("err","dlErr",e?.message||"Not found");return;}
+        triggerAnchorDownload(href,fileName);dlState="streaming";$("installBtn").className="install-btn done";$("dlFill").style.width="100%";$("dlText").textContent=TEXT[lang].streaming;setDetailBanner("ok","streamMsg","",href,fileName);showToast(TEXT[lang].streaming);return;
+      }
+      const myCtrl=new AbortController();dlAbort=myCtrl;dlState="downloading";const btn=$("installBtn"),fill=$("dlFill"),txt=$("dlText");btn.className="install-btn downloading";$("cancelDlBtn").classList.remove("hidden");setDetailBanner("","");txt.textContent=TEXT[lang].downloading;
+      const connectTimer=setTimeout(()=>myCtrl.abort(new DOMException("Stalled","TimeoutError")),CHUNK_STALL_MS);
+      try{
+        const res=await fetch(href,{cache:"no-store",signal:myCtrl.signal});clearTimeout(connectTimer);if(!res.ok)throw new Error("HTTP "+res.status);
+        const total=Number(res.headers.get("content-length")||0)||knownSize;
+        const buffer=new Uint8Array(total>0&&total<=MAX_IN_MEMORY_BYTES?total:65536);
+        let view=buffer,received=0;
+        if(res.body&&res.body.getReader){
+          const reader=res.body.getReader();
+          while(true){const{done,value}=await readWithStallTimeout(reader,CHUNK_STALL_MS,myCtrl);if(done)break;if(myCtrl.signal.aborted||dlAbort!==myCtrl){try{await reader.cancel();}catch{}throw new DOMException("Aborted","AbortError");}if(received+value.length>view.length){const next=new Uint8Array(Math.max(view.length*2,received+value.length));next.set(view.subarray(0,received));view=next;}view.set(value,received);received+=value.length;if(total>0){const pct=Math.min(99,Math.round(received/total*100));fill.style.width=pct+"%";txt.textContent=`${pct}% (${fmtBytes(received)} / ${fmtBytes(Math.max(total,received))})`;}else{fill.style.width="65%";txt.textContent=`${fmtBytes(received)}...`;}}
+        }else{const ab=await res.arrayBuffer();view=new Uint8Array(ab);received=view.length;}
+        if(myCtrl.signal.aborted||dlAbort!==myCtrl)return;
+        const exactBytes=view.subarray(0,received);
+        const expectedSha=(app.verification?.sha256||"").trim().toLowerCase();let verified=false;
+        if(/^[a-f0-9]{64}$/.test(expectedSha)&&window.crypto?.subtle){dlState="verifying";txt.textContent=TEXT[lang].verifying;const actualSha=await computeSha256Hex(exactBytes);if(myCtrl.signal.aborted||dlAbort!==myCtrl)return;if(actualSha&&actualSha!==expectedSha){setDetailBanner("err","shaMismatch");resetInstallBtn();return;}verified=Boolean(actualSha);}
+        const blob=new Blob([exactBytes],{type:"application/vnd.android.package-archive"});
+        revokeCachedBlob();const blobUrl=URL.createObjectURL(blob);cachedBlob={appId:app.id,blobUrl,fileName};triggerAnchorDownload(blobUrl,fileName);
+        dlState=verified?"doneVerified":"done";fill.style.width="100%";btn.className="install-btn done";txt.textContent=verified?TEXT[lang].savedVerified:TEXT[lang].saved;$("cancelDlBtn").classList.add("hidden");setDetailBanner("ok",verified?"doneVerifiedMsg":"doneMsg","",href,fileName);showToast(verified?TEXT[lang].savedVerified:TEXT[lang].saved);
+      }catch(err){clearTimeout(connectTimer);if(dlAbort!==myCtrl)return;const isTimeout=err?.name==="TimeoutError"||myCtrl.signal.reason?.name==="TimeoutError";if(isTimeout)setDetailBanner("err","dlStalled","",href,fileName);else if(err?.name!=="AbortError")setDetailBanner("err","dlErr",err?.message||"Network",href,fileName);resetInstallBtn();}finally{if(dlAbort===myCtrl)dlAbort=null;}
+    }
+
+    function openModal(title,body,imgSrc="",kind=""){lastFocusedEl=document.activeElement;modalKind=kind;$("modalTitle").textContent=title;const bEl=$("modalBody"),iEl=$("modalImg");if(imgSrc){bEl.classList.add("hidden");iEl.onerror=()=>{iEl.classList.add("hidden");bEl.textContent=TEXT[lang].imgBroken;bEl.classList.remove("hidden");};iEl.src=imgSrc;iEl.alt=title;iEl.classList.remove("hidden");}else{iEl.classList.add("hidden");iEl.onerror=null;iEl.removeAttribute("src");bEl.textContent=body;bEl.classList.remove("hidden");}$("appRoot").setAttribute("aria-hidden","true");document.body.classList.add("modal-open");$("modalOverlay").classList.remove("hidden");$("modalCloseBtn").focus();}
+    function closeModal(){modalKind="";$("modalOverlay").classList.add("hidden");$("appRoot").removeAttribute("aria-hidden");document.body.classList.remove("modal-open");$("modalImg").onerror=null;$("modalImg").removeAttribute("src");if(lastFocusedEl&&typeof lastFocusedEl.focus==="function")lastFocusedEl.focus();lastFocusedEl=null;}
+
+    async function loadStoreCatalog(){
+      if(catalogAbort)catalogAbort.abort();const myCtrl=new AbortController();catalogAbort=myCtrl;isCatalogLoading=true;storeErrDetail="";renderStoreBanner();filterStoreView();
+      const timer=setTimeout(()=>myCtrl.abort(),7000);
+      try{const res=await fetch(new URL("apps.json?t="+Date.now(),BASE_DIR_URL).href,{cache:"no-store",signal:myCtrl.signal});clearTimeout(timer);if(catalogAbort!==myCtrl)return;if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json();if(!Array.isArray(data?.apps))throw new Error("Invalid apps.json");catalog=data;}
+      catch(err){clearTimeout(timer);if(catalogAbort!==myCtrl)return;storeErrDetail=err?.name==="AbortError"?"Timeout":(err?.message||"Network");renderStoreBanner();}
+      finally{if(catalogAbort===myCtrl){catalogAbort=null;isCatalogLoading=false;}}
+      buildStoreDomOnce();LocalQR.draw($("storeQrCanvas"),$("storeQrFallback"),BASE_DIR_URL);
+      const uApp=new URLSearchParams(location.search).get("app");
+      if(uApp){if(catalog.apps.some(a=>a.id===uApp))openApp(uApp,false);else{history.replaceState({},"",location.pathname);showHome(false);if(!storeErrDetail)showToast(TEXT[lang].appNotFound);}}else showHome(false);
+    }
+
+    $("installBtn").onclick=startInPageDownload;
+    $("cancelDlBtn").onclick=()=>{if(!dlAbort)return;const c=dlAbort;dlAbort=null;c.abort();resetInstallBtn();if(activeApp)applyDefaultDetailBanner(activeApp);};
+    $("backBtn").onclick=()=>showHome(true);$("homeBtn").onclick=()=>showHome(true);
+    $("storeRetryBtn").onclick=loadStoreCatalog;$("appsEmptyRetryBtn").onclick=loadStoreCatalog;
+    $("langBtn").onclick=()=>{lang=lang==="hi"?"en":"hi";try{localStorage.setItem("galaxy_store_lang",lang);}catch{}applyStaticI18n();updateStoreTextsAndFilter();if(activeApp)updateDetailTexts();};
+    $("searchInput").oninput=e=>{query=e.target.value;filterStoreView();};
+    async function shareOrCopy(title,url){if(navigator.share){try{await navigator.share({title,url});return;}catch(e){if(e?.name==="AbortError")return;}}const ok=await copyText(url);showToast(ok?TEXT[lang].copied:TEXT[lang].copyFail);}
+    $("shareBtn").onclick=()=>shareOrCopy(activeApp?.appName||catalog.storeName||"Galaxy Store",activeApp?`${BASE_DIR_URL}?app=${encodeURIComponent(activeApp.id)}`:BASE_DIR_URL);
+    $("copyStoreLinkBtn").onclick=async()=>showToast((await copyText(BASE_DIR_URL))?TEXT[lang].copied:TEXT[lang].copyFail);
+    $("copyAppLinkBtn").onclick=async()=>showToast((await copyText(`${BASE_DIR_URL}?app=${encodeURIComponent(activeApp?.id||"")}`))?TEXT[lang].copied:TEXT[lang].copyFail);
+    $("copyShaBtn").onclick=async()=>{const s=activeApp?.verification?.sha256;if(s)showToast((await copyText(s))?TEXT[lang].copied:TEXT[lang].copyFail);};
+    $("openPrivacyBtn").onclick=()=>openModal("Privacy Policy",pick(catalog.privacyPolicy)||"Official Galaxy Store builds.","","privacy");
+    $("openChangelogBtn").onclick=()=>{const notes=(activeApp?.notes?.[lang]||activeApp?.notes?.en||activeApp?.notes?.hi||[]).map(x=>"• "+x).join("\n");openModal(`Changelog (v${normVer(activeApp?.versionName)})`,notes||"Stable release.","","changelog");};
+    $("modalCloseBtn").onclick=closeModal;$("modalOverlay").onclick=e=>{if(e.target===$("modalOverlay"))closeModal();};
+    document.addEventListener("keydown",e=>{if($("modalOverlay").classList.contains("hidden"))return;if(e.key==="Escape")closeModal();if(e.key==="Tab"){const f=[...$("modalOverlay").querySelectorAll("button,a,input,[tabindex]:not([tabindex='-1'])")];if(f.length){const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}});
+    window.addEventListener("beforeunload",revokeCachedBlob);
+    window.onpopstate=e=>{const uApp=new URLSearchParams(location.search).get("app")||e.state?.appId||"";if(uApp&&catalog.apps.some(a=>a.id===uApp))openApp(uApp,false);else showHome(false);};
+    applyStaticI18n();loadStoreCatalog();
+  </script>
+</body>
+</html>
