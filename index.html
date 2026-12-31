@@ -318,7 +318,7 @@
     .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(18px); background: #1e293b; color: #f8fafc; border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.25s var(--ease-out); z-index: 50; max-width: 92vw; text-align: center; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Screenshot Lightbox (पैडिंग अंदरूनी रैपर पर — किनारे टैप पर बंद नहीं होगा) */
+    /* Screenshot Lightbox */
     dialog.lightbox { background: transparent; color: var(--text); border: 0; padding: 0; max-width: min(92vw, 560px); width: auto; overflow: visible; }
     dialog.lightbox[open] { animation: lbZoom 0.24s var(--ease-out); }
     dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); }
@@ -736,9 +736,7 @@
       }
     }
 
-    /* =====================================================================
-       Zero-Dependency Pure-JS ISO-18004 QR Encoder (V1–V6, ECC-L, 100% Offline)
-       ===================================================================== */
+    /* Zero-Dependency Pure-JS ISO-18004 QR Encoder (V1-V6, ECC-L, Offline) */
     const LocalQR = (() => {
       const EXP = new Uint8Array(512);
       const LOG = new Uint8Array(256);
@@ -751,7 +749,6 @@
       for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
       const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
 
-      // [ver, size, totalDataBytes, blocks, dataPerBlock, ecPerBlock, alignCoords]
       const VERS = [
         [1, 21,  19, 1,  19,  7, []],
         [2, 25,  34, 1,  34, 10, [6, 18]],
@@ -782,7 +779,7 @@
       }
 
       function formatBits(mask) {
-        const data = (0b01 << 3) | mask; // ECC-L = 01
+        const data = (0b01 << 3) | mask;
         let rem = data << 10;
         for (let i = 4; i >= 0; i--) {
           if (rem & (1 << (i + 10))) rem ^= 0x537 << i;
@@ -834,7 +831,6 @@
         if (!spec) return null;
         const [, N, totalData, blocks, dataPerBlock, ecPerBlock, aligns] = spec;
 
-        // Data bits: Byte mode (0100) + 8-bit length + bytes + terminator + pad
         const bits = [];
         const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
         pushBits(0b0100, 4);
@@ -852,7 +848,6 @@
         }
         for (let p = 0; dataBytes.length < totalData; p++) dataBytes.push(p % 2 === 0 ? 0xec : 0x11);
 
-        // Interleave RS blocks
         const dBlocks = [], eBlocks = [];
         for (let b = 0; b < blocks; b++) {
           const slice = dataBytes.slice(b * dataPerBlock, (b + 1) * dataPerBlock);
@@ -869,7 +864,6 @@
           for (let k = 7; k >= 0; k--) stream.push((byte >> k) & 1);
         }
 
-        // Base function patterns
         const base = Array.from({ length: N }, () => new Uint8Array(N));
         const func = Array.from({ length: N }, () => new Uint8Array(N));
         const setF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { base[r][c] = v ? 1 : 0; func[r][c] = 1; } };
@@ -897,12 +891,10 @@
           }
         }
 
-        // Reserve format info + dark module
         for (let i = 0; i <= 8; i++) { if (i !== 6) { setF(8, i, 0); setF(i, 8, 0); } }
         for (let i = N - 8; i < N; i++) { setF(8, i, 0); setF(i, 8, 0); }
         setF(N - 8, 8, 1);
 
-        // Zig-zag data placement
         let bi = 0, up = true;
         for (let col = N - 1; col >= 1; col -= 2) {
           if (col === 6) col = 5;
@@ -916,16 +908,13 @@
           up = !up;
         }
 
-        // Pick lowest-penalty mask
         let best = null, bestScore = Infinity;
         for (let m = 0; m < 8; m++) {
           const g = base.map((row, r) => row.map((v, c) => (!func[r][c] && maskBit(m, r, c)) ? (v ^ 1) : v));
           const fb = formatBits(m);
           const bit = i => (fb >> i) & 1;
-          // Top-left format strip
           const tl = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
           tl.forEach(([r, c], idx) => { g[r][c] = bit(14 - idx); });
-          // Bottom-left (14..8) & Top-right (7..0)
           for (let i = 0; i < 7; i++) g[N - 1 - i][8] = bit(14 - i);
           for (let i = 0; i < 8; i++) g[8][N - 8 + i] = bit(7 - i);
 
@@ -938,12 +927,10 @@
       return { encode };
     })();
 
-    /* =====================================================================
-       Application State & Controllers
-       ===================================================================== */
+    /* Application State & Controllers */
     let currentLang = getSavedLang();
     let versionData = null;
-    let screenshotRefs = []; // DOM nodes retained across language switches (no flicker)
+    let screenshotRefs = [];
     let resolvedReleaseDate = "";
     let sha = "";
     let sigSha = "";
@@ -1141,7 +1128,6 @@
       }
     }
 
-    // वर्शन मैचिंग के साथ GitHub Release लाता है और खाली APK कभी कैश नहीं करता
     async function resolveGithubRelease(repoSlug, expectedVersion, signal, bypassCache = false) {
       const targetVer = normVer(expectedVersion);
       const cacheKey = `nexa_gh_rel_${repoSlug}_${targetVer || "latest"}`;
@@ -1157,12 +1143,10 @@
 
       let rel = null;
       if (targetVer) {
-        // पहले ठीक वही टैग (v1.0.53 या 1.0.53) खोजें ताकि वर्शन मिसमैच न हो
         rel = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/tags/v${encodeURIComponent(targetVer)}`, signal);
         if (!rel && !signal?.aborted) {
           rel = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/tags/${encodeURIComponent(targetVer)}`, signal);
         }
-        // यदि टैग नाम अलग हो तो latest चेक करें, पर केवल तभी लें जब वर्शन मेल खाए
         if (!rel && !signal?.aborted) {
           const latest = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/latest`, signal);
           if (latest && normVer(latest.tagName) === targetVer) rel = latest;
@@ -1171,7 +1155,6 @@
         rel = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/latest`, signal);
       }
 
-      // केवल वैध APK लिंक मिलने पर ही कैश करें
       if (rel && rel.apkUrl) {
         try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch {}
       }
@@ -1183,7 +1166,6 @@
       const img = document.getElementById("lbImg");
       document.getElementById("lbTitle").textContent = title || "Preview";
 
-      // पुरानी इमेज फ़्लैश होने से रोकें
       img.classList.remove("ready");
       img.removeAttribute("src");
       img.alt = title || "Preview";
@@ -1262,7 +1244,6 @@
       updateScreenshotTexts();
     }
 
-    // भाषा बदलते समय DOM नष्ट किए बिना केवल टेक्स्ट अपडेट होता है
     function updateScreenshotTexts() {
       const dict = I18N[currentLang];
       screenshotRefs.forEach(ref => {
@@ -1498,7 +1479,6 @@
           document.getElementById("footerChangelog").href = changelogUrl;
         }
 
-        // Direct APK + Version-Matched GitHub Release Auto-Fallback
         let directUrl = safeUrl(d.distribution?.directApkUrl, true);
         let sizeBytes = Number(d.verification?.fileSizeBytes ?? d.fileSizeBytes ?? 0);
         resolvedReleaseDate = String(d.releaseDate || "").trim();
@@ -1535,7 +1515,6 @@
         const isMandatory = Boolean(d.compatibility?.mandatory ?? d.mandatory);
         document.getElementById("mandatoryChip").style.display = isMandatory ? "inline-block" : "none";
 
-        // App icon (position: absolute + fade-in — कोई लेआउट शिफ्ट नहीं)
         const iconUrl = safeUrl(d.assets?.iconUrl, true);
         const iconBox = document.getElementById("appIconBox");
         const iconFallback = document.getElementById("appIconFallback");
@@ -1561,12 +1540,10 @@
           iconBox.appendChild(img);
         }
 
-        // Screenshots built once
         if (Array.isArray(d.assets?.screenshots)) {
           buildScreenshotsOnce(d.assets.screenshots);
         }
 
-        // Install button + direct APK check
         const fallbackApkUrl = safeUrl(d.distribution?.apkUrl, true) || `${releasesUrl}/latest`;
         const hasRealApk = isDirectApkLink(directUrl);
         isLoading = false;
@@ -1596,7 +1573,6 @@
           }
         }
 
-        // Strict SHA-256 validation
         sha = validSha256(d.verification?.sha256 ?? d.sha256);
         copyShaBtn.disabled = !sha;
         copyShaInlineBtn.disabled = !sha;
@@ -1639,7 +1615,6 @@
         clearTimeout(timer);
         if (ctrl !== metadataAbort) return;
 
-        // version.json फेल होने पर GitHub Releases API से ऑटो-रिकवरी
         const ghRel = await resolveGithubRelease(DEFAULT_GITHUB_REPO, "", ctrl.signal, isRetry);
         if (ctrl !== metadataAbort) return;
 
