@@ -3,150 +3,1789 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b111e" />
   <meta name="robots" content="index, follow" />
-  <meta name="description" content="NEXA SoundBox का आधिकारिक अपडेट पेज — UPI आवाज़ अलर्ट, नोटिफ़िकेशन वेरिफ़ायर, वर्शन जानकारी और SHA-256 चेक।" />
+  <meta name="description" content="NEXA SoundBox — Play Store स्टाइल APK डाउनलोड हब, UPI वॉइस अलर्ट, ऑफ़लाइन QR कोड और SHA-256 वेरिफ़िकेशन।" />
   <link rel="canonical" href="https://ramkhima051-png.github.io/galaxy-update-hub/" />
 
+  <!-- Open Graph & WhatsApp Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Galaxy Update Hub — NEXA SoundBox" />
-  <meta property="og:description" content="लेटेस्ट APK वर्शन, SHA-256 वेरिफ़िकेशन और इंस्टॉल गाइड।" />
+  <meta property="og:title" content="NEXA SoundBox — Official APK Update Hub" />
+  <meta property="og:description" content="तुरंत UPI वॉइस अलर्ट, 1-टैप डायरेक्ट APK डाउनलोड, QR स्कैन और SHA-256 वेरिफ़िकेशन।" />
   <meta property="og:url" content="https://ramkhima051-png.github.io/galaxy-update-hub/" />
+  <meta property="og:image" content="https://opengraph.githubassets.com/1/ramkhima051-png/galaxy-update-hub" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <title>Galaxy Update Hub — NEXA SoundBox</title>
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f59e0b'/%3E%3Cpath d='M14 24v16h10l12 10V14L24 24H14zm31 8a9 9 0 0 0-5-8v16a9 9 0 0 0 5-8z' fill='%230b111e'/%3E%3C/svg%3E" />
+
+  <title>NEXA SoundBox — Galaxy Update Hub</title>
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --accent:#22c55e; --warn:#f59e0b; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 20px 14px 56px; }
-    .top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: var(--card); padding: 20px; border-radius: 18px; }
-    .icon { width: 72px; height: 72px; border-radius: 18px; background: var(--warn); color: #0f172a; display: grid; place-items: center; flex-shrink: 0; }
-    .meta { flex: 1 1 240px; }
-    h1 { margin: 0 0 6px; font-size: clamp(20px, 4vw, 26px); }
-    .sub { color: #cbd5e1; font-size: 14px; margin: 0 0 14px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-block; background: var(--accent); color: #052e16; font-weight: 700; text-decoration: none; padding: 11px 18px; border-radius: 12px; border: 0; cursor: pointer; }
-    .btn.sec { background: #334155; color: #f8fafc; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
-    .card { background: var(--card); padding: 14px; border-radius: 14px; }
-    .label { color: var(--muted); font-size: 12px; }
-    .val { font-size: 15px; font-weight: 700; margin-top: 4px; word-break: break-word; }
-    .box { background: var(--card); padding: 16px; border-radius: 14px; margin-top: 14px; }
-    .box h2 { margin: 0 0 8px; font-size: 17px; }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
-    .shot { background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 18px; text-align: center; color: #cbd5e1; font-size: 13px; }
-    .note { background: #172554; border: 1px solid #3b82f6; padding: 14px 16px; border-radius: 14px; font-size: 14px; color: #dbeafe; margin-top: 14px; }
-    .err { display: none; background: #451a03; border: 1px solid #f59e0b; color: #fef3c7; padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 13px; }
-    footer { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
-    footer a { color: #93c5fd; text-decoration: none; }
+    :root {
+      --bg: #0b111e;
+      --surface: #131c2e;
+      --surface-2: #1a263d;
+      --line: #263552;
+      --text: #eef4ff;
+      --muted: #9fb0cc;
+      --green: #01875f;
+      --green-hi: #05a677;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #60a5fa;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% -10%, rgba(5, 166, 119, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 4%, rgba(96, 165, 250, 0.10), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .container { max-width: 860px; margin: 0 auto; padding: 16px 14px 72px; }
+
+    /* Keyframe Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      70% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(5, 166, 119, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 166, 119, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 166, 119, 0); }
+    }
+    @keyframes shimmerMove {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    @keyframes skeletonSweep {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes soundWave {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes faqOpen {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lbZoom {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+      transition-delay: var(--d, 0ms);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Top bar */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 2px 14px; color: var(--muted); font-size: 13px; animation: fadeSlideUp 0.45s var(--ease-out) both; }
+    .brand-tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-hi); flex-shrink: 0; transition: background-color 0.25s ease; }
+    .dot.live { animation: pulseRing 2.1s ease-out infinite; }
+    .dot.warn { background: var(--amber); animation: none; }
+    .dot.err { background: var(--red); animation: none; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.16s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease; }
+    .lang-btn:hover { border-color: var(--blue); }
+    .lang-btn:active { transform: scale(0.95); }
+
+    /* Store Header */
+    .store-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; animation: fadeSlideUp 0.55s var(--ease-out) 60ms both; }
+    .app-icon { position: relative; width: 82px; height: 82px; border-radius: 20px; background: linear-gradient(145deg, #fbbf24, #d97706); display: grid; place-items: center; flex-shrink: 0; overflow: hidden; box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22); transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out); }
+    .app-icon:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 30px rgba(245, 158, 11, 0.30); }
+    .app-icon.has-img { background: var(--surface-2); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38); }
+    .app-icon svg { animation: soundWave 2.8s ease-in-out infinite; }
+    .app-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.32s ease; }
+    .app-icon img.loaded { opacity: 1; }
+    .head-main { flex: 1 1 240px; min-width: 0; }
+    h1 { margin: 0; font-size: clamp(22px, 5vw, 30px); font-weight: 800; letter-spacing: -0.01em; word-break: break-word; }
+    .dev { color: var(--green-hi); font-weight: 600; font-size: 13.5px; margin: 2px 0 8px; word-break: break-word; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; font-size: 12px; color: var(--muted); }
+    .chip { background: var(--surface-2); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; transition: border-color 0.2s ease, transform 0.2s var(--ease-out); }
+    .chip.mandatory { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.55); color: #fecaca; font-weight: 700; display: none; animation: popIn 0.35s var(--ease-out); }
+
+    /* Buttons */
+    .cta-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 14px; }
+    .install-btn {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 200px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--green), var(--green-hi));
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.32);
+      transition: transform 0.18s var(--ease-out), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+    .install-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerMove 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .install-btn:hover { filter: brightness(1.06); box-shadow: 0 10px 24px rgba(5, 166, 119, 0.42); transform: translateY(-1px); }
+    .install-btn:active { transform: scale(0.97); }
+    .install-btn.disabled, .install-btn.loading {
+      background: #334155;
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .install-btn.disabled::after, .install-btn.loading::after { display: none; }
+    .install-btn.loading {
+      background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      background-size: 200% 100%;
+      animation: skeletonSweep 1.3s linear infinite;
+    }
+
+    .sec-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .sec-btn:hover:not(:disabled) { border-color: var(--blue); background: #20304d; }
+    .sec-btn:active:not(:disabled) { transform: scale(0.96); }
+    .sec-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .mini-btn {
+      background: var(--surface);
+      color: var(--blue);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease-out), border-color 0.2s ease;
+    }
+    .mini-btn:hover:not(:disabled) { border-color: var(--blue); }
+    .mini-btn:active:not(:disabled) { transform: scale(0.95); }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Mirror links */
+    .mirror-row { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    .mirror-row a { color: var(--blue); text-decoration: none; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; transition: border-color 0.2s ease, transform 0.15s ease; }
+    .mirror-row a:hover { border-color: var(--blue); transform: translateY(-1px); }
+
+    /* System Banner */
+    .banner { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; animation: fadeSlideUp 0.32s var(--ease-out); }
+    .banner.warn { display: flex; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .banner.info { display: flex; background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(96, 165, 250, 0.45); color: #dbeafe; }
+    .banner.err  { display: flex; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    /* Metrics row */
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      min-width: 0;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+    .metric:hover { transform: translateY(-2px); border-color: #364b73; }
+    .metric-top { font-size: clamp(13px, 3.6vw, 15.5px); font-weight: 800; word-break: break-word; min-height: 22px; display: flex; align-items: center; justify-content: center; }
+    .metric-top.pop { animation: popIn 0.4s var(--ease-out); }
+    .metric-top.skel {
+      color: transparent;
+      border-radius: 6px;
+      margin: 0 auto;
+      width: 66%;
+      background: linear-gradient(90deg, var(--surface-2) 25%, #263552 50%, var(--surface-2) 75%);
+      background-size: 200% 100%;
+      animation: skeletonSweep 1.2s linear infinite;
+    }
+    .metric-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Sections */
+    .section { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-top: 14px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .section h2 { margin: 0 0 10px; font-size: 16.5px; }
+    .sec-head h2 { margin: 0; }
+    .sec-link { font-size: 12.5px; color: var(--blue); text-decoration: none; font-weight: 600; }
+
+    /* UPI badges */
+    .upi-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .upi-badge { background: rgba(5, 166, 119, 0.14); border: 1px solid rgba(5, 166, 119, 0.45); color: #a7f3d0; font-weight: 700; font-size: 12.5px; padding: 6px 12px; border-radius: 999px; transition: transform 0.18s var(--ease-out), background-color 0.2s ease; }
+    .upi-badge:hover { transform: translateY(-2px); background: rgba(5, 166, 119, 0.24); }
+
+    /* Preview & Screenshots */
+    .carousel { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
+    .shot {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.24s var(--ease-out), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .shot:hover { transform: translateY(-3px); border-color: #3b527d; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); }
+    .shot-media { width: 100%; height: 150px; border-radius: 10px; border: 1px solid var(--line); background: #0f172a; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 12px; padding: 0; cursor: pointer; }
+    .shot-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s var(--ease-out); }
+    .shot-media:hover img { transform: scale(1.04); }
+    .shot-media.broken { cursor: default; }
+    .shot-top { display: flex; justify-content: space-between; align-items: center; }
+    .shot-badge { font-size: 11px; color: #86efac; background: rgba(1, 135, 95, 0.22); padding: 3px 8px; border-radius: 8px; font-weight: 700; align-self: flex-start; }
+    .shot-title { font-weight: 700; font-size: 14.5px; }
+    .shot-copy { font-size: 12.5px; color: var(--muted); }
+
+    /* QR Box (100% Offline Local Canvas) */
+    .qr-wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .qr-box { background: #fff; padding: 8px; border-radius: 14px; width: 148px; height: 148px; flex-shrink: 0; display: grid; place-items: center; text-align: center; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); transition: transform 0.22s var(--ease-out); }
+    .qr-box:hover { transform: scale(1.03); }
+    .qr-box canvas { width: 132px; height: 132px; display: block; image-rendering: pixelated; }
+    .qr-fallback { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #334155; font-size: 11.5px; font-weight: 700; padding: 6px; }
+    .qr-info { flex: 1 1 200px; font-size: 13.5px; color: var(--muted); }
+    .qr-info strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 14.5px; }
+
+    /* Key-Value & Verification */
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+    .kv { background: var(--surface-2); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; border: 1px solid transparent; transition: border-color 0.2s ease; }
+    .kv:hover { border-color: var(--line); }
+    .kv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kv .k { font-size: 11.5px; color: var(--muted); }
+    .kv .v { font-size: 13px; font-weight: 700; word-break: break-all; }
+    .health-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; margin-top: 4px; color: var(--muted); }
+
+    /* FAQ Accordion */
+    details.faq { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; margin-top: 8px; transition: border-color 0.2s ease; }
+    details.faq[open] { border-color: rgba(5, 166, 119, 0.55); }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-size: 18px; color: var(--green-hi); transition: transform 0.25s var(--ease-out); }
+    details.faq[open] summary::after { content: "−"; transform: rotate(180deg); }
+    details.faq p { margin: 8px 0 0; font-size: 13px; color: var(--muted); animation: faqOpen 0.26s var(--ease-out); }
+
+    /* Previous version bar */
+    .prev-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+    .prev-bar a { color: var(--blue); font-weight: 700; text-decoration: none; }
+
+    ul.clean { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+    ul.clean li { margin-bottom: 5px; }
+
+    footer { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--blue); text-decoration: none; }
+
+    /* Separate Toast */
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(18px); background: #1e293b; color: #f8fafc; border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.25s var(--ease-out); z-index: 50; max-width: 92vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Screenshot Lightbox (पैडिंग अंदरूनी रैपर पर — किनारे टैप पर बंद नहीं होगा) */
+    dialog.lightbox { background: transparent; color: var(--text); border: 0; padding: 0; max-width: min(92vw, 560px); width: auto; overflow: visible; }
+    dialog.lightbox[open] { animation: lbZoom 0.24s var(--ease-out); }
+    dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); }
+    .lb-inner { background: rgba(11, 17, 30, 0.98); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+    .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13.5px; font-weight: 700; }
+    .lb-stage { min-width: 240px; min-height: 180px; display: grid; place-items: center; background: #0f172a; border-radius: 10px; overflow: hidden; }
+    .lb-img { display: block; max-width: 100%; max-height: 75vh; border-radius: 10px; opacity: 0; transition: opacity 0.22s ease; }
+    .lb-img.ready { opacity: 1; }
+
+    @media (max-width: 560px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="top" aria-label="ऐप जानकारी">
-      <div class="icon" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-          <path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 16.5 12z" fill="#0f172a"/>
+  <main class="container">
+    <div class="topbar">
+      <div class="brand-tag"><span class="dot warn" id="topDot"></span> Galaxy Update Hub</div>
+      <div class="top-actions">
+        <span id="channelLabel">Stable</span>
+        <button id="langToggle" class="lang-btn" type="button">English</button>
+      </div>
+    </div>
+
+    <section class="store-head" aria-label="App overview">
+      <div class="app-icon" id="appIconBox">
+        <svg id="appIconFallback" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 16.5 12z" fill="#0b111e"/>
         </svg>
       </div>
-      <div class="meta">
-        <h1>NEXA SoundBox</h1>
-        <p class="sub">Galaxy Update Hub • UPI आवाज़ अलर्ट और नोटिफ़िकेशन वेरिफ़ायर</p>
-        <div class="actions">
-          <a id="dlBtn" class="btn" href="https://github.com/ramkhima051-png/NEXA-SoundBox-/releases" target="_blank" rel="noopener" aria-label="NEXA SoundBox APK डाउनलोड करें">
-            APK डाउनलोड करें (<span id="btnVer">v1.0.53</span>)
+      <div class="head-main">
+        <h1 id="appNameHeading">NEXA SoundBox</h1>
+        <div class="dev" id="pkgLine">com.nexa.soundbox • Verified Direct Build</div>
+        <div class="chips">
+          <span class="chip" data-i18n="noAds">विज्ञापन नहीं</span>
+          <span class="chip" data-i18n="freeApp">मुफ़्त</span>
+          <span class="chip" id="sdkChip">Android 7.0+</span>
+          <span class="chip" id="dateChip" style="display:none;"></span>
+          <span class="chip mandatory" id="mandatoryChip" data-i18n="mandatoryBadge">अनिवार्य अपडेट</span>
+        </div>
+
+        <div class="cta-row">
+          <a id="installBtn" class="install-btn loading" aria-disabled="true">
+            <span id="installLabel">लोड हो रहा है...</span>
           </a>
-          <button id="copyHash" class="btn sec" type="button">SHA-256 कॉपी करें</button>
+          <button id="shareBtn" class="sec-btn" type="button">Share</button>
+          <button id="copyShaBtn" class="sec-btn" type="button" disabled>SHA-256</button>
+        </div>
+
+        <div id="mirrorRow" class="mirror-row"></div>
+      </div>
+    </section>
+
+    <div id="statusBanner" class="banner" role="status">
+      <span id="bannerText"></span>
+      <button id="retryLoadBtn" class="mini-btn" type="button" style="display:none;"></button>
+    </div>
+
+    <section class="metrics" aria-label="Key metrics">
+      <div class="metric reveal" style="--d:40ms;"><div class="metric-top skel" id="verMetric">—</div><div class="metric-sub" data-i18n="mVersion">वर्शन</div></div>
+      <div class="metric reveal" style="--d:90ms;"><div class="metric-top skel" id="sizeMetric">—</div><div class="metric-sub" data-i18n="mSize">APK साइज़</div></div>
+      <div class="metric reveal" style="--d:140ms;"><div class="metric-top skel" id="statusMetric">—</div><div class="metric-sub" data-i18n="mStatus">स्टेटस</div></div>
+      <div class="metric reveal" style="--d:190ms;"><div class="metric-top skel" id="rolloutMetric">—</div><div class="metric-sub" data-i18n="mRollout">रोलआउट</div></div>
+    </section>
+
+    <section class="section reveal" aria-label="Supported UPI Apps">
+      <h2 data-i18n="upiHeading">सपोर्टेड UPI ऐप्स</h2>
+      <div class="upi-row" id="upiList">
+        <span class="upi-badge">PhonePe</span>
+        <span class="upi-badge">Google Pay</span>
+        <span class="upi-badge">Paytm</span>
+        <span class="upi-badge">BHIM</span>
+        <span class="upi-badge">UPI</span>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-label="Screenshots">
+      <h2 data-i18n="previewHeading">ऐप प्रीव्यू और फ़ीचर्स</h2>
+      <div class="carousel" id="previewCarousel">
+        <div class="shot">
+          <div class="shot-top">
+            <span class="shot-badge">LIVE MODE</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 16.5 12z" fill="#86efac"/></svg>
+          </div>
+          <div class="shot-title" data-i18n="s1Title">तुरंत UPI वॉइस अलर्ट</div>
+          <div class="shot-copy" data-i18n="s1Desc">पेमेंट आते ही साफ़ आवाज़ में घोषणा और डुप्लिकेट अलर्ट फ़िल्टर।</div>
+        </div>
+        <div class="shot">
+          <div class="shot-top">
+            <span class="shot-badge">VERIFIER</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3zm-1 14l-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7z" fill="#86efac"/></svg>
+          </div>
+          <div class="shot-title" data-i18n="s2Title">असली नोटिफ़िकेशन जाँच</div>
+          <div class="shot-copy" data-i18n="s2Desc">फ़ेक स्क्रीनशॉट से बचाव के लिए Notification Access से वेरिफ़िकेशन।</div>
+        </div>
+        <div class="shot">
+          <div class="shot-top">
+            <span class="shot-badge">SYNC</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.3 0 6 2.7 6 6 0 1-.2 2-.7 2.8l1.5 1.5C19.6 15 20 13.6 20 12c0-4.4-3.6-8-8-8zm0 14c-3.3 0-6-2.7-6-6 0-1 .2-2 .7-2.8L5.2 7.7C4.4 9 4 10.4 4 12c0 4.4 3.6 8 8 8v3l4-4-4-4v3z" fill="#86efac"/></svg>
+          </div>
+          <div class="shot-title" data-i18n="s3Title">बैकएंड लाइव सिंक</div>
+          <div class="shot-copy" data-i18n="s3Desc">तेज़ स्टेटस और इवेंट सिंक के लिए सुरक्षित Railway कनेक्टिविटी।</div>
         </div>
       </div>
     </section>
 
-    <div id="statusMsg" class="err" role="status"></div>
-
-    <section class="stats" aria-label="वर्शन विवरण">
-      <div class="card"><div class="label">वर्शन</div><div id="verVal" class="val">1.0.53</div></div>
-      <div class="card"><div class="label">पैक</div><div class="val">com.nexa.soundbox</div></div>
-      <div class="card"><div class="label">स्टेटस</div><div id="stateVal" class="val">Active</div></div>
-    </section>
-
-    <section class="box">
-      <h2>SHA-256 वेरिफ़िकेशन</h2>
-      <div id="shaVal" class="val">version.json में SHA-256 जोड़ें</div>
-    </section>
-
-    <section class="box">
-      <h2>चेंजलॉग और स्क्रीनशॉट</h2>
-      <ul id="notesList" style="margin: 6px 0 0; padding-left: 18px; color: #cbd5e1;">
-        <li>BackendSync.kt सिंक और Listener स्टेटस सुधार</li>
+    <section class="section reveal" aria-label="What is new">
+      <div class="sec-head">
+        <h2 data-i18n="whatsNewHeading">इस अपडेट में क्या नया है</h2>
+        <a id="changelogLink" class="sec-link" href="https://github.com/ramkhima051-png/galaxy-update-hub/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="fullChangelog">पूरा Changelog देखें</a>
+      </div>
+      <ul class="clean" id="whatsNewList">
+        <li data-i18n="defaultNote">बैकएंड सिंक और नोटिफ़िकेशन लिसनर स्टेटस में सुधार</li>
       </ul>
-      <div class="shots">
-        <div class="shot">होम स्क्रीन — LIVE मोड</div>
-        <div class="shot">Listener सेटिंग्स — Notification Access</div>
+    </section>
+
+    <section class="section reveal" aria-label="QR Download">
+      <h2 data-i18n="qrHeading">QR कोड से डाउनलोड करें</h2>
+      <div class="qr-wrap">
+        <div class="qr-box">
+          <canvas id="qrCanvas" width="264" height="264" aria-label="Download QR Code"></canvas>
+          <div id="qrFallback" class="qr-fallback">
+            <span data-i18n="qrOffline">QR लोड नहीं हुआ</span>
+          </div>
+        </div>
+        <div class="qr-info">
+          <strong data-i18n="qrTitle">दूसरे फ़ोन पर तुरंत खोलें</strong>
+          <span data-i18n="qrDesc">किसी भी फ़ोन के कैमरे से यह QR कोड स्कैन करें और सीधे ताज़ा वर्शन डाउनलोड करें।</span>
+          <div style="margin-top:10px;">
+            <button id="copyLinkBtn" class="sec-btn" type="button" data-i18n="copyLinkBtn">लिंक कॉपी करें</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="note">
-      <strong>इंस्टॉल गाइड:</strong> APK डाउनलोड के बाद फ़ाइल खोलें; ज़रूरत पड़े तो <em>Install unknown apps</em> की अनुमति दें। इंस्टॉल के बाद <strong>Notification Access</strong> में NEXA SoundBox चालू करें।
+    <section class="section reveal" id="faq" aria-label="FAQ">
+      <h2 data-i18n="faqHeading">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+      <details class="faq">
+        <summary data-i18n="q1">Play Protect की वॉर्निंग आए तो क्या करें?</summary>
+        <p data-i18n="a1">क्योंकि यह डायरेक्ट APK है, इंस्टॉल करते समय Google Play Protect चेतावनी दिखा सकता है। “More details” पर टैप करके “Install anyway” चुनें।</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="q2">बैकग्राउंड में आवाज़ बंद हो जाए तो क्या करें?</summary>
+        <p data-i18n="a2">फ़ोन की Settings में जाकर Apps → NEXA SoundBox → Battery को “Unrestricted” (No restrictions) पर सेट करें ताकि सिस्टम ऐप को बंद न करे।</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="q3">Notification Access कैसे चालू करें?</summary>
+        <p data-i18n="a3">ऐप इंस्टॉल होने के बाद Settings → Notification Access (या Device &amp; app notifications) खोलें और NEXA SoundBox का स्विच ऑन करें।</p>
+      </details>
     </section>
 
-    <footer>
-      <a href="https://github.com/ramkhima051-png/NEXA-SoundBox-/blob/main/README.md" target="_blank" rel="noopener">Privacy / Docs</a>
-      <a href="https://github.com/ramkhima051-png/NEXA-SoundBox-/issues" target="_blank" rel="noopener">सपोर्ट / बग रिपोर्ट</a>
-      <a href="https://github.com/ramkhima051-png/galaxy-update-hub/releases" target="_blank" rel="noopener">Releases</a>
+    <section class="section reveal" id="verify" aria-label="Data safety and verification">
+      <h2 data-i18n="safetyHeading">डेटा सुरक्षा और APK वेरिफ़िकेशन</h2>
+      <div class="kv-grid">
+        <div class="kv">
+          <div class="kv-head">
+            <div class="k">SHA-256 Checksum</div>
+            <button id="copyShaInlineBtn" class="mini-btn" type="button" disabled data-i18n="copyShort">कॉपी</button>
+          </div>
+          <div class="v" id="shaText">—</div>
+        </div>
+        <div class="kv" id="sigCard" style="display:none;">
+          <div class="kv-head">
+            <div class="k">APK Signature SHA-256</div>
+            <button id="copySigBtn" class="mini-btn" type="button" data-i18n="copyShort">कॉपी</button>
+          </div>
+          <div class="v" id="sigText">—</div>
+        </div>
+        <div class="kv">
+          <div class="k" data-i18n="permLabel">ज़रूरी अनुमतियाँ</div>
+          <div class="v" id="permText">BIND_NOTIFICATION_LISTENER_SERVICE, POST_NOTIFICATIONS</div>
+        </div>
+        <div class="kv">
+          <div class="kv-head">
+            <div class="k">Sync Host</div>
+            <button id="healthRefreshBtn" class="mini-btn" type="button" data-i18n="checkBtn">जाँचें</button>
+          </div>
+          <div class="v" id="hostText">nexa-soundbox-production.up.railway.app</div>
+          <div class="health-pill" id="healthPill">
+            <span class="dot warn" id="healthDot"></span>
+            <span id="healthText">जाँच हो रही है...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-label="Previous version">
+      <h2 data-i18n="prevHeading">पिछला वर्शन</h2>
+      <div class="prev-bar">
+        <span id="prevLabel"></span>
+        <a id="prevLink" href="https://github.com/ramkhima051-png/NEXA-SoundBox-/releases" target="_blank" rel="noopener noreferrer" data-i18n="prevBtn">सभी Releases देखें</a>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <a id="footerPrivacy" href="https://github.com/ramkhima051-png/galaxy-update-hub/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy / Docs</a>
+      <a id="footerChangelog" href="https://github.com/ramkhima051-png/galaxy-update-hub/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+      <a id="footerSupport" href="https://github.com/ramkhima051-png/NEXA-SoundBox-/issues" target="_blank" rel="noopener noreferrer" data-i18n="reportIssue">सपोर्ट / बग रिपोर्ट</a>
+      <a id="footerReleases" href="https://github.com/ramkhima051-png/NEXA-SoundBox-/releases" target="_blank" rel="noopener noreferrer">Releases</a>
     </footer>
   </main>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="shotLightbox" class="lightbox" aria-label="Screenshot preview">
+    <div class="lb-inner">
+      <div class="lb-top">
+        <span id="lbTitle">Preview</span>
+        <button id="lbCloseBtn" class="mini-btn" type="button" data-i18n="closeBtn">बंद करें</button>
+      </div>
+      <div class="lb-stage">
+        <img id="lbImg" class="lb-img" alt="" />
+      </div>
+    </div>
+  </dialog>
+
   <script>
-    (async () => {
-      const dlBtn = document.getElementById("dlBtn");
-      const btnVer = document.getElementById("btnVer");
-      const verVal = document.getElementById("verVal");
-      const stateVal = document.getElementById("stateVal");
-      const shaVal = document.getElementById("shaVal");
-      const notesList = document.getElementById("notesList");
-      const statusMsg = document.getElementById("statusMsg");
-      const copyBtn = document.getElementById("copyHash");
+    const ANDROID_MAP = {
+      21: "5.0", 22: "5.1", 23: "6.0", 24: "7.0", 25: "7.1",
+      26: "8.0", 27: "8.1", 28: "9", 29: "10", 30: "11",
+      31: "12", 32: "12L", 33: "13", 34: "14", 35: "15", 36: "16"
+    };
 
-      let currentSha = "";
+    const I18N = {
+      hi: {
+        toggle: "English", noAds: "विज्ञापन नहीं", freeApp: "मुफ़्त", mandatoryBadge: "अनिवार्य अपडेट",
+        loadingBtn: "लोड हो रहा है...", installText: "Install", pausedBtn: "डाउनलोड अस्थायी रूप से बंद",
+        shareBtn: "Share", copied: "कॉपी हो गया!", copyFail: "कॉपी नहीं हो सका — कृपया लिंक मैन्युअल कॉपी करें।",
+        mVersion: "वर्शन", mSize: "APK साइज़", mStatus: "स्टेटस", mRollout: "रोलआउट",
+        upiHeading: "सपोर्टेड UPI ऐप्स", previewHeading: "ऐप प्रीव्यू और फ़ीचर्स",
+        s1Title: "तुरंत UPI वॉइस अलर्ट", s1Desc: "पेमेंट आते ही साफ़ आवाज़ में घोषणा और डुप्लिकेट अलर्ट फ़िल्टर।",
+        s2Title: "असली नोटिफ़िकेशन जाँच", s2Desc: "फ़ेक स्क्रीनशॉट से बचाव के लिए Notification Access से वेरिफ़िकेशन।",
+        s3Title: "बैकएंड लाइव सिंक", s3Desc: "तेज़ स्टेटस और इवेंट सिंक के लिए सुरक्षित Railway कनेक्टिविटी।",
+        defaultNote: "बैकएंड सिंक और नोटिफ़िकेशन लिसनर स्टेटस में सुधार",
+        imgUnavailable: "इमेज लोड नहीं हुई", closeBtn: "बंद करें",
+        whatsNewHeading: "इस अपडेट में क्या नया है", fullChangelog: "पूरा Changelog देखें",
+        qrHeading: "QR कोड से डाउनलोड करें", qrOffline: "QR उपलब्ध नहीं",
+        qrTitle: "दूसरे फ़ोन पर तुरंत खोलें", qrDesc: "किसी भी फ़ोन के कैमरे से यह QR कोड स्कैन करें और सीधे ताज़ा वर्शन डाउनलोड करें।",
+        copyLinkBtn: "लिंक कॉपी करें", faqHeading: "अक्सर पूछे जाने वाले सवाल (FAQ)",
+        q1: "Play Protect की वॉर्निंग आए तो क्या करें?", a1: "क्योंकि यह डायरेक्ट APK है, इंस्टॉल करते समय Google Play Protect चेतावनी दिखा सकता है। “More details” पर टैप करके “Install anyway” चुनें।",
+        q2: "बैकग्राउंड में आवाज़ बंद हो जाए तो क्या करें?", a2: "फ़ोन की Settings में जाकर Apps → NEXA SoundBox → Battery को “Unrestricted” पर सेट करें ताकि सिस्टम ऐप को बंद न करे।",
+        q3: "Notification Access कैसे चालू करें?", a3: "ऐप इंस्टॉल होने के बाद Settings → Notification Access खोलें और NEXA SoundBox का स्विच ऑन करें।",
+        safetyHeading: "डेटा सुरक्षा और APK वेरिफ़िकेशन", permLabel: "ज़रूरी अनुमतियाँ",
+        shaMissing: "version.json में वैध 64-अक्षर SHA-256 जोड़ें", copyShort: "कॉपी", checkBtn: "जाँचें",
+        prevHeading: "पिछला वर्शन", prevDefault: "पुराने Android फ़ोन के लिए पिछला वर्शन उपलब्ध है",
+        prevPrefix: "पिछला स्थिर वर्शन: v", prevBtn: "सभी Releases देखें",
+        prevDirectBtn: "पिछला APK डाउनलोड करें", reportIssue: "सपोर्ट / बग रिपोर्ट",
+        mirrorLabel: "वैकल्पिक लिंक (Mirrors):", mirrorItem: "Mirror",
+        retryBtn: "पुनः प्रयास", updatedPrefix: "अपडेट: ",
+        bannerPaused: "इस वर्शन का डाउनलोड अभी रोका गया है ({detail})।",
+        bannerNoDirect: "नोट: सीधा .apk लिंक नहीं मिला — Install दबाने पर Release पेज खुलेगा।",
+        bannerMandatory: "यह एक अनिवार्य अपडेट है। बेहतर सिंक और सुरक्षा के लिए कृपया v{detail} इंस्टॉल करें।",
+        bannerLoadErr: "version.json लोड नहीं हो सका ({detail}) — GitHub Release से जानकारी ली गई है।",
+        healthChecking: "बैकएंड जाँच हो रही है...",
+        healthOnline: "Online ({ms} ms)",
+        healthCors: "CORS सीमित — सर्वर स्टेटस सत्यापित नहीं",
+        healthHttp: "सर्वर एरर: HTTP {code}",
+        healthOffline: "बैकएंड ऑफ़लाइन / कनेक्ट नहीं हुआ",
+        healthNoNet: "इंटरनेट कनेक्शन बंद है"
+      },
+      en: {
+        toggle: "हिंदी", noAds: "No ads", freeApp: "Free", mandatoryBadge: "Mandatory Update",
+        loadingBtn: "Loading...", installText: "Install", pausedBtn: "Downloads Temporarily Paused",
+        shareBtn: "Share", copied: "Copied!", copyFail: "Unable to copy — please copy the link manually.",
+        mVersion: "Version", mSize: "APK Size", mStatus: "Status", mRollout: "Rollout",
+        upiHeading: "Supported UPI Apps", previewHeading: "Preview & Features",
+        s1Title: "Instant UPI Voice Alerts", s1Desc: "Clear payment announcements with smart duplicate alert filtering.",
+        s2Title: "Real Notification Check", s2Desc: "Verifies real UPI notifications via Notification Access to avoid fake screenshots.",
+        s3Title: "Live Backend Sync", s3Desc: "Secure Railway backend connectivity for real-time status and event sync.",
+        defaultNote: "Improved backend sync and Notification Listener status reliability",
+        imgUnavailable: "Image unavailable", closeBtn: "Close",
+        whatsNewHeading: "What's new", fullChangelog: "View full Changelog",
+        qrHeading: "Scan QR to Download", qrOffline: "QR unavailable",
+        qrTitle: "Open instantly on another phone", qrDesc: "Scan this QR code with any phone camera to open and download the latest APK.",
+        copyLinkBtn: "Copy Page Link", faqHeading: "Frequently Asked Questions",
+        q1: "What if Google Play Protect shows a warning?", a1: "Because this is a direct APK build outside Play Store, tap “More details” and choose “Install anyway”.",
+        q2: "Voice alerts stop in the background — how to fix?", a2: "Go to Phone Settings → Apps → NEXA SoundBox → Battery and set it to “Unrestricted”.",
+        q3: "How do I enable Notification Access?", a3: "After installing, open Settings → Notification Access and toggle on NEXA SoundBox.",
+        safetyHeading: "Data safety & APK verification", permLabel: "Required Permissions",
+        shaMissing: "Add valid 64-char SHA-256 in version.json", copyShort: "Copy", checkBtn: "Check",
+        prevHeading: "Previous Version", prevDefault: "Previous version available for older Android devices",
+        prevPrefix: "Previous stable build: v", prevBtn: "View all Releases",
+        prevDirectBtn: "Download Previous APK", reportIssue: "Support / Report Issue",
+        mirrorLabel: "Mirror links:", mirrorItem: "Mirror",
+        retryBtn: "Retry", updatedPrefix: "Updated: ",
+        bannerPaused: "Downloads for this build are temporarily paused ({detail}).",
+        bannerNoDirect: "Note: direct .apk asset not found — tapping Install opens the Release page.",
+        bannerMandatory: "This is a mandatory update. Please install v{detail} for reliability and security.",
+        bannerLoadErr: "Failed to load version.json ({detail}) — recovered from GitHub Release.",
+        healthChecking: "Checking backend...",
+        healthOnline: "Online ({ms} ms)",
+        healthCors: "CORS restricted — status unverified",
+        healthHttp: "Server error: HTTP {code}",
+        healthOffline: "Backend offline / unreachable",
+        healthNoNet: "No internet connection"
+      }
+    };
 
+    const FALLBACK_PAGE_URL = "https://ramkhima051-png.github.io/galaxy-update-hub/";
+    const DEFAULT_GITHUB_REPO = "ramkhima051-png/NEXA-SoundBox-";
+    const FALLBACK_RELEASE_URL = "https://github.com/" + DEFAULT_GITHUB_REPO + "/releases/latest";
+    const PAGE_URL = window.location.protocol.startsWith("http")
+      ? (window.location.origin + window.location.pathname)
+      : FALLBACK_PAGE_URL;
+
+    function getSavedLang() {
       try {
-        const res = await fetch("./version.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("version.json नहीं मिला");
-        const data = await res.json();
+        const saved = localStorage.getItem("nexa_hub_lang");
+        return (saved === "en" || saved === "hi") ? saved : "hi";
+      } catch {
+        return "hi";
+      }
+    }
 
-        if (data.versionName) {
-          verVal.textContent = data.versionName;
-          btnVer.textContent = "v" + data.versionName.replace(/^v/i, "");
+    function saveLang(lang) {
+      try { localStorage.setItem("nexa_hub_lang", lang); } catch {}
+    }
+
+    function safeUrl(val, allowRelative = true) {
+      if (typeof val !== "string" || !val.trim()) return "";
+      const raw = val.trim();
+      if (/^(javascript|data|vbscript|file):/i.test(raw)) return "";
+      try {
+        const base = window.location.protocol.startsWith("http") ? window.location.href : FALLBACK_PAGE_URL;
+        const u = new URL(raw, allowRelative ? base : undefined);
+        const isLocal = u.hostname === "localhost" || u.hostname === "127.0.0.1";
+        if (u.protocol === "https:") return u.href;
+        if (u.protocol === "http:" && (window.location.protocol !== "https:" || isLocal)) return u.href;
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    function isDirectApkLink(url) {
+      if (!url) return false;
+      try {
+        const p = new URL(url).pathname.toLowerCase();
+        return p.endsWith(".apk") || p.includes("/releases/download/");
+      } catch {
+        return false;
+      }
+    }
+
+    function validSha256(val) {
+      if (typeof val !== "string") return "";
+      const s = val.trim();
+      return /^[a-fA-F0-9]{64}$/.test(s) ? s.toLowerCase() : "";
+    }
+
+    function validSigSha256(val) {
+      if (typeof val !== "string") return "";
+      const s = val.trim();
+      return (/^[a-fA-F0-9]{64}$/.test(s) || /^(?:[a-fA-F0-9]{2}:){31}[a-fA-F0-9]{2}$/.test(s)) ? s.toUpperCase() : "";
+    }
+
+    function normVer(v) {
+      return String(v || "").trim().replace(/^v/i, "");
+    }
+
+    function pickLocalized(val, lang) {
+      if (val && typeof val === "object") return String(val[lang] ?? val.hi ?? val.en ?? "");
+      return val != null ? String(val) : "";
+    }
+
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "—";
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    }
+
+    function formatSdk(minSdk) {
+      if (!minSdk) return "Android 7.0+";
+      return ANDROID_MAP[minSdk] ? ("Android " + ANDROID_MAP[minSdk] + "+") : ("API " + minSdk + "+");
+    }
+
+    function formatDate(dateStr, lang) {
+      if (typeof dateStr !== "string" || !dateStr.trim()) return "";
+      const s = dateStr.trim();
+      const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+      const dt = ymd ? new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3])) : new Date(s);
+      if (Number.isNaN(dt.getTime())) return s;
+      try {
+        return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", {
+          day: "numeric", month: "short", year: "numeric"
+        }).format(dt);
+      } catch {
+        return s;
+      }
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none;";
+        document.body.appendChild(ta);
+        ta.focus({ preventScroll: true });
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    /* =====================================================================
+       Zero-Dependency Pure-JS ISO-18004 QR Encoder (V1–V6, ECC-L, 100% Offline)
+       ===================================================================== */
+    const LocalQR = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      for (let i = 0, x = 1; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+      // [ver, size, totalDataBytes, blocks, dataPerBlock, ecPerBlock, alignCoords]
+      const VERS = [
+        [1, 21,  19, 1,  19,  7, []],
+        [2, 25,  34, 1,  34, 10, [6, 18]],
+        [3, 29,  55, 1,  55, 15, [6, 22]],
+        [4, 33,  80, 1,  80, 20, [6, 26]],
+        [5, 37, 108, 1, 108, 26, [6, 30]],
+        [6, 41, 136, 2,  68, 18, [6, 34]]
+      ];
+
+      function rsRemainder(data, ecLen) {
+        let gen = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(gen.length + 1).fill(0);
+          const f = EXP[i];
+          for (let j = 0; j < gen.length; j++) {
+            next[j] ^= gen[j];
+            next[j + 1] ^= gfMul(gen[j], f);
+          }
+          gen = next;
         }
-        if (data.status) stateVal.textContent = data.status;
-        if (data.apkUrl) {
-          dlBtn.href = data.apkUrl;
-          dlBtn.setAttribute("download", "");
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const coeff = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], coeff);
+          rem[ecLen - 1] = gfMul(gen[ecLen], coeff);
         }
-        if (data.sha256) {
-          currentSha = data.sha256;
-          shaVal.textContent = data.sha256;
-        }
-        if (Array.isArray(data.notes) && data.notes.length) {
-          notesList.innerHTML = data.notes.map(n => `<li>${String(n).replace(/[<>&]/g, "")}</li>`).join("");
-        }
-      } catch (e) {
-        statusMsg.style.display = "block";
-        statusMsg.textContent = "लाइव version.json लोड नहीं हुआ — फ़ॉलबैक डेटा दिख रहा है।";
+        return rem;
       }
 
-      copyBtn.addEventListener("click", async () => {
-        if (!currentSha) {
-          statusMsg.style.display = "block";
-          statusMsg.textContent = "कॉपी करने के लिए पहले version.json में sha256 भरें।";
-          return;
+      function formatBits(mask) {
+        const data = (0b01 << 3) | mask; // ECC-L = 01
+        let rem = data << 10;
+        for (let i = 4; i >= 0; i--) {
+          if (rem & (1 << (i + 10))) rem ^= 0x537 << i;
         }
-        await navigator.clipboard.writeText(currentSha);
-        copyBtn.textContent = "कॉपी हो गया";
-        setTimeout(() => (copyBtn.textContent = "SHA-256 कॉपी करें"), 1800);
-      });
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function maskBit(m, r, c) {
+        switch (m) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        }
+      }
+
+      function penalty(g, N) {
+        let score = 0, dark = 0;
+        for (let r = 0; r < N; r++) {
+          let runR = 1, runC = 1;
+          for (let c = 0; c < N; c++) {
+            if (g[r][c]) dark++;
+            if (c > 0) {
+              if (g[r][c] === g[r][c - 1]) runR++;
+              else { if (runR >= 5) score += 3 + (runR - 5); runR = 1; }
+              if (g[c][r] === g[c - 1][r]) runC++;
+              else { if (runC >= 5) score += 3 + (runC - 5); runC = 1; }
+            }
+            if (r < N - 1 && c < N - 1) {
+              const s = g[r][c] + g[r][c + 1] + g[r + 1][c] + g[r + 1][c + 1];
+              if (s === 0 || s === 4) score += 3;
+            }
+          }
+          if (runR >= 5) score += 3 + (runR - 5);
+          if (runC >= 5) score += 3 + (runC - 5);
+        }
+        const pct = Math.abs(Math.round((dark * 100) / (N * N)) - 50);
+        score += Math.floor(pct / 5) * 10;
+        return score;
+      }
+
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const spec = VERS.find(v => bytes.length <= v[2] - 2);
+        if (!spec) return null;
+        const [, N, totalData, blocks, dataPerBlock, ecPerBlock, aligns] = spec;
+
+        // Data bits: Byte mode (0100) + 8-bit length + bytes + terminator + pad
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        bytes.forEach(b => pushBits(b, 8));
+        const maxBits = totalData * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          dataBytes.push(v);
+        }
+        for (let p = 0; dataBytes.length < totalData; p++) dataBytes.push(p % 2 === 0 ? 0xec : 0x11);
+
+        // Interleave RS blocks
+        const dBlocks = [], eBlocks = [];
+        for (let b = 0; b < blocks; b++) {
+          const slice = dataBytes.slice(b * dataPerBlock, (b + 1) * dataPerBlock);
+          dBlocks.push(slice);
+          eBlocks.push(rsRemainder(slice, ecPerBlock));
+        }
+        const stream = [];
+        for (let i = 0; i < dataPerBlock; i++) for (let b = 0; b < blocks; b++) {
+          const byte = dBlocks[b][i];
+          for (let k = 7; k >= 0; k--) stream.push((byte >> k) & 1);
+        }
+        for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < blocks; b++) {
+          const byte = eBlocks[b][i];
+          for (let k = 7; k >= 0; k--) stream.push((byte >> k) & 1);
+        }
+
+        // Base function patterns
+        const base = Array.from({ length: N }, () => new Uint8Array(N));
+        const func = Array.from({ length: N }, () => new Uint8Array(N));
+        const setF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { base[r][c] = v ? 1 : 0; func[r][c] = 1; } };
+
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setF(r0 + dr, c0 + dc, dark);
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, N - 7);
+        drawFinder(N - 7, 0);
+
+        for (let i = 8; i < N - 8; i++) {
+          setF(6, i, i % 2 === 0);
+          setF(i, 6, i % 2 === 0);
+        }
+
+        for (const ar of aligns) for (const ac of aligns) {
+          if ((ar < 9 && ac < 9) || (ar < 9 && ac >= N - 8) || (ar >= N - 8 && ac < 9)) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            setF(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+
+        // Reserve format info + dark module
+        for (let i = 0; i <= 8; i++) { if (i !== 6) { setF(8, i, 0); setF(i, 8, 0); } }
+        for (let i = N - 8; i < N; i++) { setF(8, i, 0); setF(i, 8, 0); }
+        setF(N - 8, 8, 1);
+
+        // Zig-zag data placement
+        let bi = 0, up = true;
+        for (let col = N - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let i = 0; i < N; i++) {
+            const r = up ? (N - 1 - i) : i;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (!func[r][c]) base[r][c] = bi < stream.length ? stream[bi++] : 0;
+            }
+          }
+          up = !up;
+        }
+
+        // Pick lowest-penalty mask
+        let best = null, bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const g = base.map((row, r) => row.map((v, c) => (!func[r][c] && maskBit(m, r, c)) ? (v ^ 1) : v));
+          const fb = formatBits(m);
+          const bit = i => (fb >> i) & 1;
+          // Top-left format strip
+          const tl = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+          tl.forEach(([r, c], idx) => { g[r][c] = bit(14 - idx); });
+          // Bottom-left (14..8) & Top-right (7..0)
+          for (let i = 0; i < 7; i++) g[N - 1 - i][8] = bit(14 - i);
+          for (let i = 0; i < 8; i++) g[8][N - 8 + i] = bit(7 - i);
+
+          const sc = penalty(g, N);
+          if (sc < bestScore) { bestScore = sc; best = g; }
+        }
+        return best;
+      }
+
+      return { encode };
     })();
+
+    /* =====================================================================
+       Application State & Controllers
+       ===================================================================== */
+    let currentLang = getSavedLang();
+    let versionData = null;
+    let screenshotRefs = []; // DOM nodes retained across language switches (no flicker)
+    let resolvedReleaseDate = "";
+    let sha = "";
+    let sigSha = "";
+    let isLoading = true;
+    let isDownloadBlocked = false;
+    let currentVersionLabel = "";
+    let currentAppName = "NEXA SoundBox";
+    let bannerState = null;
+    let healthState = { state: "checking", ms: 0, code: 0 };
+    let healthUrl = "https://nexa-soundbox-production.up.railway.app/health";
+    let metadataAbort = null;
+    let healthAbort = null;
+    let healthReqId = 0;
+    let toastTimer = null;
+    const btnTimers = new WeakMap();
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function flashButton(btn, tempText, restoreFn) {
+      if (btnTimers.has(btn)) clearTimeout(btnTimers.get(btn).timer);
+      btn.textContent = tempText;
+      const timer = setTimeout(() => {
+        btnTimers.delete(btn);
+        restoreFn();
+      }, 1600);
+      btnTimers.set(btn, { timer, restoreFn });
+    }
+
+    function setMetric(id, text) {
+      const el = document.getElementById(id);
+      el.classList.remove("skel", "pop");
+      el.textContent = text;
+      void el.offsetWidth;
+      el.classList.add("pop");
+    }
+
+    function setMetricsLoading() {
+      ["verMetric", "sizeMetric", "statusMetric", "rolloutMetric"].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove("pop");
+        el.classList.add("skel");
+        el.textContent = "—";
+      });
+    }
+
+    function setBanner(cls, key, detail = "", retryable = false) {
+      bannerState = { cls, key, detail, retryable };
+      renderBanner();
+    }
+
+    function clearBanner() {
+      bannerState = null;
+      const banner = document.getElementById("statusBanner");
+      banner.className = "banner";
+      document.getElementById("bannerText").textContent = "";
+      document.getElementById("retryLoadBtn").style.display = "none";
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById("statusBanner");
+      const textEl = document.getElementById("bannerText");
+      const retryBtn = document.getElementById("retryLoadBtn");
+      if (!bannerState) {
+        banner.className = "banner";
+        return;
+      }
+      const dict = I18N[currentLang];
+      const tpl = dict[bannerState.key] || bannerState.detail || "";
+      textEl.textContent = tpl.replace("{detail}", bannerState.detail || "");
+      banner.className = "banner " + bannerState.cls;
+      if (bannerState.retryable) {
+        retryBtn.textContent = dict.retryBtn;
+        retryBtn.style.display = "inline-block";
+      } else {
+        retryBtn.style.display = "none";
+      }
+    }
+
+    function renderHealth() {
+      const dict = I18N[currentLang];
+      const dot = document.getElementById("healthDot");
+      const txt = document.getElementById("healthText");
+      if (healthState.state === "checking") {
+        dot.className = "dot warn";
+        txt.textContent = dict.healthChecking;
+      } else if (healthState.state === "online") {
+        dot.className = "dot live";
+        txt.textContent = dict.healthOnline.replace("{ms}", String(healthState.ms));
+      } else if (healthState.state === "cors") {
+        dot.className = "dot warn";
+        txt.textContent = dict.healthCors;
+      } else if (healthState.state === "http") {
+        dot.className = "dot err";
+        txt.textContent = dict.healthHttp.replace("{code}", String(healthState.code));
+      } else if (healthState.state === "nonet") {
+        dot.className = "dot err";
+        txt.textContent = dict.healthNoNet;
+      } else {
+        dot.className = "dot err";
+        txt.textContent = dict.healthOffline;
+      }
+    }
+
+    async function checkBackendHealth() {
+      if (healthAbort) healthAbort.abort();
+      const reqId = ++healthReqId;
+      const ctrl = new AbortController();
+      healthAbort = ctrl;
+      const btn = document.getElementById("healthRefreshBtn");
+      btn.disabled = true;
+
+      if (navigator.onLine === false) {
+        healthState = { state: "nonet", ms: 0, code: 0 };
+        renderHealth();
+        btn.disabled = false;
+        return;
+      }
+
+      healthState = { state: "checking", ms: 0, code: 0 };
+      renderHealth();
+
+      const start = performance.now();
+      const timer = setTimeout(() => ctrl.abort(), 6000);
+      try {
+        const res = await fetch(healthUrl, { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(timer);
+        if (reqId !== healthReqId) return;
+        const ms = Math.max(1, Math.round(performance.now() - start));
+        healthState = res.ok
+          ? { state: "online", ms, code: res.status }
+          : { state: "http", ms, code: res.status };
+      } catch (err) {
+        clearTimeout(timer);
+        if (reqId !== healthReqId) return;
+        if (err?.name === "AbortError") {
+          healthState = { state: "offline", ms: 0, code: 0 };
+        } else {
+          const probeCtrl = new AbortController();
+          healthAbort = probeCtrl;
+          const t2 = setTimeout(() => probeCtrl.abort(), 4000);
+          try {
+            await fetch(healthUrl, { mode: "no-cors", cache: "no-store", signal: probeCtrl.signal });
+            clearTimeout(t2);
+            if (reqId !== healthReqId) return;
+            healthState = { state: "cors", ms: 0, code: 0 };
+          } catch {
+            clearTimeout(t2);
+            if (reqId !== healthReqId) return;
+            healthState = { state: "offline", ms: 0, code: 0 };
+          }
+        }
+      } finally {
+        if (reqId === healthReqId) btn.disabled = false;
+      }
+      if (reqId === healthReqId) renderHealth();
+    }
+
+    function parseReleasePayload(rel) {
+      const assets = Array.isArray(rel?.assets) ? rel.assets : [];
+      const apkAssets = assets.filter(a => typeof a?.name === "string" && /\.apk$/i.test(a.name));
+      const bestApk = apkAssets.find(a => !/debug/i.test(a.name)) || apkAssets[0] || null;
+      return {
+        tagName: String(rel?.tag_name || ""),
+        publishedAt: String(rel?.published_at || ""),
+        htmlUrl: safeUrl(rel?.html_url, false),
+        apkUrl: bestApk ? safeUrl(bestApk.browser_download_url, false) : "",
+        apkSize: bestApk ? Number(bestApk.size || 0) : 0
+      };
+    }
+
+    async function fetchGithubEndpoint(url, signal) {
+      const apiCtrl = new AbortController();
+      const onAbort = () => apiCtrl.abort();
+      if (signal) signal.addEventListener("abort", onAbort, { once: true });
+      const timer = setTimeout(() => apiCtrl.abort(), 5000);
+      try {
+        const res = await fetch(url, {
+          headers: { Accept: "application/vnd.github+json" },
+          signal: apiCtrl.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        return parseReleasePayload(await res.json());
+      } catch {
+        clearTimeout(timer);
+        return null;
+      } finally {
+        if (signal) signal.removeEventListener("abort", onAbort);
+      }
+    }
+
+    // वर्शन मैचिंग के साथ GitHub Release लाता है और खाली APK कभी कैश नहीं करता
+    async function resolveGithubRelease(repoSlug, expectedVersion, signal, bypassCache = false) {
+      const targetVer = normVer(expectedVersion);
+      const cacheKey = `nexa_gh_rel_${repoSlug}_${targetVer || "latest"}`;
+
+      if (!bypassCache) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+          if (cached && cached.data?.apkUrl && (Date.now() - cached.ts) < 5 * 60 * 1000) {
+            return cached.data;
+          }
+        } catch {}
+      }
+
+      let rel = null;
+      if (targetVer) {
+        // पहले ठीक वही टैग (v1.0.53 या 1.0.53) खोजें ताकि वर्शन मिसमैच न हो
+        rel = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/tags/v${encodeURIComponent(targetVer)}`, signal);
+        if (!rel && !signal?.aborted) {
+          rel = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/tags/${encodeURIComponent(targetVer)}`, signal);
+        }
+        // यदि टैग नाम अलग हो तो latest चेक करें, पर केवल तभी लें जब वर्शन मेल खाए
+        if (!rel && !signal?.aborted) {
+          const latest = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/latest`, signal);
+          if (latest && normVer(latest.tagName) === targetVer) rel = latest;
+        }
+      } else {
+        rel = await fetchGithubEndpoint(`https://api.github.com/repos/${repoSlug}/releases/latest`, signal);
+      }
+
+      // केवल वैध APK लिंक मिलने पर ही कैश करें
+      if (rel && rel.apkUrl) {
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: rel })); } catch {}
+      }
+      return rel;
+    }
+
+    function openLightbox(src, title) {
+      const dlg = document.getElementById("shotLightbox");
+      const img = document.getElementById("lbImg");
+      document.getElementById("lbTitle").textContent = title || "Preview";
+
+      // पुरानी इमेज फ़्लैश होने से रोकें
+      img.classList.remove("ready");
+      img.removeAttribute("src");
+      img.alt = title || "Preview";
+      img.onload = () => img.classList.add("ready");
+      img.onerror = () => img.classList.remove("ready");
+      img.src = src;
+
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      else window.open(src, "_blank", "noopener,noreferrer");
+    }
+
+    function buildScreenshotsOnce(shots) {
+      screenshotRefs = [];
+      if (!Array.isArray(shots) || !shots.length) return;
+      const valid = shots
+        .map(s => (s && safeUrl(s.url, true)) ? { ...s, resolvedUrl: safeUrl(s.url, true) } : null)
+        .filter(Boolean);
+      if (!valid.length) return;
+
+      const carousel = document.getElementById("previewCarousel");
+      carousel.replaceChildren();
+
+      valid.forEach((s, i) => {
+        const card = document.createElement("div");
+        card.className = "shot";
+
+        const mediaBtn = document.createElement("button");
+        mediaBtn.type = "button";
+        mediaBtn.className = "shot-media";
+
+        const img = document.createElement("img");
+        img.src = s.resolvedUrl;
+        img.loading = "lazy";
+        let brokenSpan = null;
+
+        img.onerror = () => {
+          mediaBtn.replaceChildren();
+          brokenSpan = document.createElement("span");
+          brokenSpan.textContent = I18N[currentLang].imgUnavailable;
+          mediaBtn.appendChild(brokenSpan);
+          mediaBtn.classList.add("broken");
+          mediaBtn.disabled = true;
+        };
+
+        mediaBtn.addEventListener("click", () => {
+          if (!mediaBtn.disabled) {
+            const titleNow = pickLocalized(s.title, currentLang) || ("Screenshot " + (i + 1));
+            openLightbox(s.resolvedUrl, titleNow);
+          }
+        });
+
+        mediaBtn.appendChild(img);
+        card.appendChild(mediaBtn);
+
+        let badgeEl = null, titleEl = null, descEl = null;
+        if (s.badge) {
+          badgeEl = document.createElement("span");
+          badgeEl.className = "shot-badge";
+          card.appendChild(badgeEl);
+        }
+        if (s.title) {
+          titleEl = document.createElement("div");
+          titleEl.className = "shot-title";
+          card.appendChild(titleEl);
+        }
+        if (s.desc) {
+          descEl = document.createElement("div");
+          descEl.className = "shot-copy";
+          card.appendChild(descEl);
+        }
+
+        carousel.appendChild(card);
+        screenshotRefs.push({ data: s, idx: i, mediaBtn, img, getBroken: () => brokenSpan, badgeEl, titleEl, descEl });
+      });
+
+      updateScreenshotTexts();
+    }
+
+    // भाषा बदलते समय DOM नष्ट किए बिना केवल टेक्स्ट अपडेट होता है
+    function updateScreenshotTexts() {
+      const dict = I18N[currentLang];
+      screenshotRefs.forEach(ref => {
+        const titleText = pickLocalized(ref.data.title, currentLang) || ("Screenshot " + (ref.idx + 1));
+        ref.mediaBtn.setAttribute("aria-label", titleText);
+        ref.img.alt = titleText;
+        const brokenEl = ref.getBroken();
+        if (brokenEl) brokenEl.textContent = dict.imgUnavailable;
+        if (ref.badgeEl) ref.badgeEl.textContent = pickLocalized(ref.data.badge, currentLang);
+        if (ref.titleEl) ref.titleEl.textContent = titleText;
+        if (ref.descEl) ref.descEl.textContent = pickLocalized(ref.data.desc, currentLang);
+      });
+    }
+
+    function renderNotes() {
+      const list = document.getElementById("whatsNewList");
+      const notes = Array.isArray(versionData?.notes?.[currentLang])
+        ? versionData.notes[currentLang]
+        : (Array.isArray(versionData?.notes?.hi) ? versionData.notes.hi : []);
+      if (!notes.length) {
+        list.replaceChildren();
+        const li = document.createElement("li");
+        li.setAttribute("data-i18n", "defaultNote");
+        li.textContent = I18N[currentLang].defaultNote;
+        list.appendChild(li);
+        return;
+      }
+      list.replaceChildren();
+      notes.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = String(item);
+        list.appendChild(li);
+      });
+    }
+
+    function renderMirrors() {
+      const row = document.getElementById("mirrorRow");
+      const urls = Array.isArray(versionData?.distribution?.mirrorUrls)
+        ? versionData.distribution.mirrorUrls.map(u => safeUrl(u, false)).filter(Boolean)
+        : [];
+      if (!urls.length || isDownloadBlocked || isLoading) {
+        row.style.display = "none";
+        row.replaceChildren();
+        return;
+      }
+      const dict = I18N[currentLang];
+      row.replaceChildren();
+      const label = document.createElement("span");
+      label.textContent = dict.mirrorLabel;
+      row.appendChild(label);
+      urls.forEach((u, idx) => {
+        const a = document.createElement("a");
+        a.href = u;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `${dict.mirrorItem} ${idx + 1}`;
+        row.appendChild(a);
+      });
+      row.style.display = "flex";
+    }
+
+    function renderDynamicLocalized() {
+      const dict = I18N[currentLang];
+      const installLabel = document.getElementById("installLabel");
+      if (isLoading) {
+        installLabel.textContent = dict.loadingBtn;
+      } else if (isDownloadBlocked) {
+        installLabel.textContent = dict.pausedBtn;
+      } else {
+        installLabel.textContent = currentVersionLabel
+          ? `${dict.installText} (v${normVer(currentVersionLabel)})`
+          : dict.installText;
+      }
+
+      const shareBtn = document.getElementById("shareBtn");
+      if (!btnTimers.has(shareBtn)) shareBtn.textContent = dict.shareBtn;
+
+      document.getElementById("shaText").textContent = sha || dict.shaMissing;
+
+      const dateChip = document.getElementById("dateChip");
+      if (resolvedReleaseDate) {
+        dateChip.textContent = dict.updatedPrefix + formatDate(resolvedReleaseDate, currentLang);
+        dateChip.style.display = "inline-block";
+      } else {
+        dateChip.style.display = "none";
+      }
+
+      const prevLabel = document.getElementById("prevLabel");
+      const prevLink = document.getElementById("prevLink");
+      const releasesHref = document.getElementById("footerReleases").href;
+      if (versionData?.previousVersion?.versionName) {
+        const pv = normVer(versionData.previousVersion.versionName);
+        prevLabel.textContent = dict.prevPrefix + pv;
+        const prevDirect = safeUrl(versionData.previousVersion.directApkUrl, true);
+        if (prevDirect && isDirectApkLink(prevDirect)) {
+          prevLink.href = prevDirect;
+          prevLink.removeAttribute("target");
+          prevLink.removeAttribute("rel");
+          prevLink.textContent = dict.prevDirectBtn;
+        } else {
+          prevLink.href = prevDirect || releasesHref;
+          prevLink.target = "_blank";
+          prevLink.rel = "noopener noreferrer";
+          prevLink.textContent = dict.prevBtn;
+        }
+      } else {
+        prevLabel.textContent = dict.prevDefault;
+        prevLink.href = releasesHref;
+        prevLink.textContent = dict.prevBtn;
+      }
+
+      updateScreenshotTexts();
+      renderMirrors();
+      renderNotes();
+      renderBanner();
+      renderHealth();
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      saveLang(lang);
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.getElementById("langToggle").textContent = dict.toggle;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (btnTimers.has(el)) return;
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderDynamicLocalized();
+    }
+
+    function renderOfflineQr() {
+      const canvas = document.getElementById("qrCanvas");
+      const fallback = document.getElementById("qrFallback");
+      const matrix = LocalQR.encode(PAGE_URL);
+      if (!matrix) {
+        canvas.style.display = "none";
+        fallback.style.display = "flex";
+        return;
+      }
+      fallback.style.display = "none";
+      canvas.style.display = "block";
+      const N = matrix.length;
+      const quiet = 4;
+      const total = N + quiet * 2;
+      const scale = Math.floor(canvas.width / total);
+      const drawSize = scale * total;
+      const offset = Math.floor((canvas.width - drawSize) / 2);
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0b111e";
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(offset + (c + quiet) * scale, offset + (r + quiet) * scale, scale, scale);
+          }
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(el => el.classList.add("in-view"));
+        return;
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+    }
+
+    async function loadVersionMetadata(isRetry = false) {
+      if (metadataAbort) metadataAbort.abort();
+      const ctrl = new AbortController();
+      metadataAbort = ctrl;
+
+      const installBtn = document.getElementById("installBtn");
+      const copyShaBtn = document.getElementById("copyShaBtn");
+      const copyShaInlineBtn = document.getElementById("copyShaInlineBtn");
+      const topDot = document.getElementById("topDot");
+
+      isLoading = true;
+      setMetricsLoading();
+      installBtn.classList.add("loading");
+      installBtn.setAttribute("aria-disabled", "true");
+      installBtn.removeAttribute("href");
+      renderDynamicLocalized();
+
+      const timer = setTimeout(() => ctrl.abort(), 6000);
+
+      try {
+        const res = await fetch("./version.json?t=" + Date.now(), {
+          cache: "no-store",
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const d = await res.json();
+        if (ctrl.signal.aborted) return;
+
+        versionData = d;
+        clearBanner();
+
+        currentAppName = String(d.appName || "NEXA SoundBox").trim();
+        document.getElementById("appNameHeading").textContent = currentAppName;
+        document.title = currentAppName + " — Galaxy Update Hub";
+        const pkgName = String(d.packageName || "com.nexa.soundbox").trim();
+        document.getElementById("pkgLine").textContent = pkgName + " • Verified Direct Build";
+
+        const repoSlug = (typeof d.githubRepo === "string" && /^[\w.-]+\/[\w.-]+$/.test(d.githubRepo.trim()))
+          ? d.githubRepo.trim()
+          : DEFAULT_GITHUB_REPO;
+
+        const releasesUrl = (safeUrl(d.releasesUrl, false) || `https://github.com/${repoSlug}/releases`).replace(/\/+$/, "");
+        const privacyUrl = safeUrl(d.privacyUrl, true);
+        const supportUrl = safeUrl(d.supportUrl, false);
+        const changelogUrl = safeUrl(d.changelogUrl, true);
+
+        document.getElementById("footerReleases").href = releasesUrl;
+        if (privacyUrl) document.getElementById("footerPrivacy").href = privacyUrl;
+        if (supportUrl) document.getElementById("footerSupport").href = supportUrl;
+        if (changelogUrl) {
+          document.getElementById("changelogLink").href = changelogUrl;
+          document.getElementById("footerChangelog").href = changelogUrl;
+        }
+
+        // Direct APK + Version-Matched GitHub Release Auto-Fallback
+        let directUrl = safeUrl(d.distribution?.directApkUrl, true);
+        let sizeBytes = Number(d.verification?.fileSizeBytes ?? d.fileSizeBytes ?? 0);
+        resolvedReleaseDate = String(d.releaseDate || "").trim();
+        currentVersionLabel = normVer(d.versionName);
+
+        if (!isDirectApkLink(directUrl) || sizeBytes <= 0) {
+          const ghRel = await resolveGithubRelease(repoSlug, currentVersionLabel, ctrl.signal, isRetry);
+          if (ctrl.signal.aborted) return;
+          if (ghRel) {
+            if (!isDirectApkLink(directUrl) && ghRel.apkUrl) directUrl = ghRel.apkUrl;
+            if (sizeBytes <= 0 && ghRel.apkSize > 0) sizeBytes = ghRel.apkSize;
+            if (!resolvedReleaseDate && ghRel.publishedAt) resolvedReleaseDate = ghRel.publishedAt;
+            if (!currentVersionLabel && ghRel.tagName) currentVersionLabel = normVer(ghRel.tagName);
+          }
+        }
+
+        const rawStatus = String(d.status || "Active").trim();
+        const rolloutPct = typeof d.rolloutPercentage === "number" ? d.rolloutPercentage : 100;
+        if (d.rolloutChannel) document.getElementById("channelLabel").textContent = d.rolloutChannel;
+
+        setMetric("verMetric", currentVersionLabel || "—");
+        setMetric("sizeMetric", formatBytes(sizeBytes));
+        setMetric("statusMetric", rawStatus);
+        setMetric("rolloutMetric", rolloutPct + "%");
+
+        const statusBlocked = /^(paused|maintenance|disabled|revoked|stopped|deprecated)$/i.test(rawStatus);
+        const rolloutBlocked = rolloutPct <= 0;
+        isDownloadBlocked = statusBlocked || rolloutBlocked;
+        topDot.className = isDownloadBlocked ? "dot err" : "dot live";
+
+        const minSdk = d.compatibility?.minSdk ?? d.minSdk;
+        document.getElementById("sdkChip").textContent = formatSdk(minSdk);
+
+        const isMandatory = Boolean(d.compatibility?.mandatory ?? d.mandatory);
+        document.getElementById("mandatoryChip").style.display = isMandatory ? "inline-block" : "none";
+
+        // App icon (position: absolute + fade-in — कोई लेआउट शिफ्ट नहीं)
+        const iconUrl = safeUrl(d.assets?.iconUrl, true);
+        const iconBox = document.getElementById("appIconBox");
+        const iconFallback = document.getElementById("appIconFallback");
+        const prevIconImg = iconBox.querySelector("img");
+        if (prevIconImg) prevIconImg.remove();
+        iconBox.classList.remove("has-img");
+        iconFallback.style.display = "block";
+
+        if (iconUrl) {
+          const img = document.createElement("img");
+          img.src = iconUrl;
+          img.alt = currentAppName + " Icon";
+          img.onload = () => {
+            img.classList.add("loaded");
+            iconFallback.style.display = "none";
+            iconBox.classList.add("has-img");
+          };
+          img.onerror = () => {
+            img.remove();
+            iconFallback.style.display = "block";
+            iconBox.classList.remove("has-img");
+          };
+          iconBox.appendChild(img);
+        }
+
+        // Screenshots built once
+        if (Array.isArray(d.assets?.screenshots)) {
+          buildScreenshotsOnce(d.assets.screenshots);
+        }
+
+        // Install button + direct APK check
+        const fallbackApkUrl = safeUrl(d.distribution?.apkUrl, true) || `${releasesUrl}/latest`;
+        const hasRealApk = isDirectApkLink(directUrl);
+        isLoading = false;
+        installBtn.classList.remove("loading");
+
+        if (isDownloadBlocked) {
+          installBtn.removeAttribute("href");
+          installBtn.removeAttribute("target");
+          installBtn.setAttribute("aria-disabled", "true");
+          installBtn.classList.add("disabled");
+          const detail = statusBlocked ? ("Status: " + rawStatus) : "Rollout: 0%";
+          setBanner("err", "bannerPaused", detail, false);
+        } else {
+          installBtn.removeAttribute("aria-disabled");
+          installBtn.classList.remove("disabled");
+          if (hasRealApk) {
+            installBtn.href = directUrl;
+            installBtn.removeAttribute("target");
+            installBtn.removeAttribute("rel");
+            if (isMandatory) setBanner("warn", "bannerMandatory", currentVersionLabel, false);
+          } else {
+            installBtn.href = directUrl || fallbackApkUrl;
+            installBtn.target = "_blank";
+            installBtn.rel = "noopener noreferrer";
+            if (isMandatory) setBanner("warn", "bannerMandatory", currentVersionLabel, false);
+            else setBanner("info", "bannerNoDirect", currentVersionLabel, false);
+          }
+        }
+
+        // Strict SHA-256 validation
+        sha = validSha256(d.verification?.sha256 ?? d.sha256);
+        copyShaBtn.disabled = !sha;
+        copyShaInlineBtn.disabled = !sha;
+
+        sigSha = validSigSha256(d.verification?.signatureSha256);
+        const sigCard = document.getElementById("sigCard");
+        if (sigSha) {
+          document.getElementById("sigText").textContent = sigSha;
+          sigCard.style.display = "flex";
+        } else {
+          sigCard.style.display = "none";
+        }
+
+        if (Array.isArray(d.supportedGateways) && d.supportedGateways.length) {
+          const upiList = document.getElementById("upiList");
+          upiList.replaceChildren();
+          d.supportedGateways.forEach(g => {
+            const span = document.createElement("span");
+            span.className = "upi-badge";
+            span.textContent = String(g);
+            upiList.appendChild(span);
+          });
+        }
+
+        if (Array.isArray(d.requiredPermissions) && d.requiredPermissions.length) {
+          document.getElementById("permText").textContent = d.requiredPermissions
+            .map(p => String(p).split(".").pop())
+            .join(", ");
+        }
+
+        const baseUrl = safeUrl(d.backendCompatibility?.baseUrl, false) || "https://nexa-soundbox-production.up.railway.app";
+        const hostDisplay = d.backendCompatibility?.syncHost || baseUrl.replace(/^https?:\/\//, "");
+        document.getElementById("hostText").textContent = hostDisplay;
+        const ep = String(d.backendCompatibility?.healthEndpoint || "/health");
+        healthUrl = baseUrl.replace(/\/+$/, "") + "/" + ep.replace(/^\/+/, "");
+
+        renderDynamicLocalized();
+        checkBackendHealth();
+      } catch (err) {
+        clearTimeout(timer);
+        if (ctrl !== metadataAbort) return;
+
+        // version.json फेल होने पर GitHub Releases API से ऑटो-रिकवरी
+        const ghRel = await resolveGithubRelease(DEFAULT_GITHUB_REPO, "", ctrl.signal, isRetry);
+        if (ctrl !== metadataAbort) return;
+
+        isLoading = false;
+        isDownloadBlocked = false;
+        installBtn.classList.remove("loading", "disabled");
+        installBtn.removeAttribute("aria-disabled");
+
+        if (ghRel) {
+          currentVersionLabel = normVer(ghRel.tagName);
+          resolvedReleaseDate = ghRel.publishedAt || "";
+          setMetric("verMetric", currentVersionLabel || "—");
+          setMetric("sizeMetric", formatBytes(ghRel.apkSize));
+          setMetric("statusMetric", "Live");
+          setMetric("rolloutMetric", "100%");
+          if (ghRel.apkUrl) {
+            installBtn.href = ghRel.apkUrl;
+            installBtn.removeAttribute("target");
+            installBtn.removeAttribute("rel");
+          } else {
+            installBtn.href = ghRel.htmlUrl || FALLBACK_RELEASE_URL;
+            installBtn.target = "_blank";
+            installBtn.rel = "noopener noreferrer";
+          }
+        } else {
+          currentVersionLabel = "";
+          setMetric("verMetric", "—");
+          setMetric("sizeMetric", "—");
+          setMetric("statusMetric", "Offline");
+          setMetric("rolloutMetric", "—");
+          installBtn.href = FALLBACK_RELEASE_URL;
+          installBtn.target = "_blank";
+          installBtn.rel = "noopener noreferrer";
+        }
+
+        topDot.className = "dot warn";
+        const reason = err?.name === "AbortError"
+          ? "Timeout"
+          : (err?.name === "SyntaxError" ? "JSON Syntax Error" : (err?.message || "Network Error"));
+        setBanner("warn", "bannerLoadErr", reason, true);
+        renderDynamicLocalized();
+        checkBackendHealth();
+      }
+    }
+
+    // Event wiring
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "hi" ? "en" : "hi");
+    });
+
+    document.getElementById("installBtn").addEventListener("click", e => {
+      if (isLoading || isDownloadBlocked) e.preventDefault();
+    });
+
+    document.getElementById("retryLoadBtn").addEventListener("click", () => loadVersionMetadata(true));
+    document.getElementById("healthRefreshBtn").addEventListener("click", checkBackendHealth);
+
+    const lightbox = document.getElementById("shotLightbox");
+    const closeLightbox = () => {
+      lightbox.close();
+      const lbImg = document.getElementById("lbImg");
+      lbImg.classList.remove("ready");
+      lbImg.removeAttribute("src");
+    };
+    document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("cancel", () => {
+      const lbImg = document.getElementById("lbImg");
+      lbImg.classList.remove("ready");
+      lbImg.removeAttribute("src");
+    });
+
+    async function handleShaCopy(btn, restoreFn) {
+      if (!sha) return;
+      const ok = await copyText(sha);
+      if (ok) {
+        flashButton(btn, I18N[currentLang].copied, restoreFn);
+        showToast(I18N[currentLang].copied);
+      } else {
+        showToast(I18N[currentLang].copyFail);
+      }
+    }
+
+    document.getElementById("copyShaBtn").addEventListener("click", () => {
+      const btn = document.getElementById("copyShaBtn");
+      handleShaCopy(btn, () => (btn.textContent = "SHA-256"));
+    });
+
+    document.getElementById("copyShaInlineBtn").addEventListener("click", () => {
+      const btn = document.getElementById("copyShaInlineBtn");
+      handleShaCopy(btn, () => (btn.textContent = I18N[currentLang].copyShort));
+    });
+
+    document.getElementById("copySigBtn").addEventListener("click", async () => {
+      if (!sigSha) return;
+      const btn = document.getElementById("copySigBtn");
+      const ok = await copyText(sigSha);
+      if (ok) {
+        flashButton(btn, I18N[currentLang].copied, () => (btn.textContent = I18N[currentLang].copyShort));
+        showToast(I18N[currentLang].copied);
+      } else {
+        showToast(I18N[currentLang].copyFail);
+      }
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("shareBtn");
+      const shareData = {
+        title: currentAppName,
+        text: currentLang === "hi"
+          ? `${currentAppName} का ताज़ा APK यहाँ से डाउनलोड करें:`
+          : `Download the latest ${currentAppName} APK here:`,
+        url: PAGE_URL
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); return; } catch (e) {
+          if (e?.name === "AbortError") return;
+        }
+      }
+      const ok = await copyText(PAGE_URL);
+      if (ok) {
+        flashButton(btn, I18N[currentLang].copied, () => (btn.textContent = I18N[currentLang].shareBtn));
+        showToast(I18N[currentLang].copied);
+      } else {
+        showToast(I18N[currentLang].copyFail);
+      }
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyLinkBtn");
+      const ok = await copyText(PAGE_URL);
+      if (ok) {
+        flashButton(btn, I18N[currentLang].copied, () => (btn.textContent = I18N[currentLang].copyLinkBtn));
+        showToast(I18N[currentLang].copied);
+      } else {
+        showToast(I18N[currentLang].copyFail);
+      }
+    });
+
+    // Init
+    setupScrollReveal();
+    applyLang(currentLang);
+    renderOfflineQr();
+    loadVersionMetadata(false);
   </script>
 </body>
 </html>
