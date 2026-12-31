@@ -1,0 +1,511 @@
+name: Galaxy Store Bot & Deploy
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "apps.json"
+      - "version.json"
+      - "assets/**"
+      - ".github/workflows/store-bot.yml"
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      new_app_repo:
+        description: "नया ऐप जोड़ने के लिए GitHub Repo (जैसे: ramkhima051-png/MyApp) — सिर्फ़ Sync के लिए खाली छोड़ें"
+        required: false
+        default: ""
+      new_app_name:
+        description: "नए ऐप का नाम (वैकल्पिक)"
+        required: false
+        default: ""
+      new_app_package:
+        description: "ऐप का Android packageName (खाली छोड़ें — बोट APK से खुद पढ़ लेगा)"
+        required: false
+        default: ""
+      new_app_category:
+        description: "कैटेगरी (Business, Tools, AI, Utility)"
+        required: false
+        default: "Tools"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "galaxy-store-pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout galaxy-update-hub
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore Verified APK Cache
+        id: cache_restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/apks-cache
+          key: apks-cache-v4-${{ github.run_id }}
+          restore-keys: |
+            apks-cache-v4-
+            apks-cache-v3-
+
+      - name: Run Galaxy Store Bot
+        id: bot
+        env:
+          GH_TOKEN: ${{ secrets.BOT_PAT || secrets.GITHUB_TOKEN }}
+          NEW_APP_REPO: ${{ github.event.inputs.new_app_repo }}
+          NEW_APP_NAME: ${{ github.event.inputs.new_app_name }}
+          NEW_APP_PACKAGE: ${{ github.event.inputs.new_app_package }}
+          NEW_APP_CATEGORY: ${{ github.event.inputs.new_app_category }}
+          SITE_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          cat << 'EOF' > /tmp/store_bot.py
+          import glob
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import zipfile
+
+          TOKEN = os.environ.get("GH_TOKEN", "").strip()
+          NEW_REPO_RAW = os.environ.get("NEW_APP_REPO", "").strip()
+          NEW_NAME = os.environ.get("NEW_NAME", os.environ.get("NEW_APP_NAME", "")).strip()
+          NEW_PKG = os.environ.get("NEW_APP_PACKAGE", "").strip()
+          NEW_CAT = (os.environ.get("NEW_APP_CATEGORY", "Tools") or "Tools").strip()
+          SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://ramkhima051-png.github.io/galaxy-update-hub").rstrip("/")
+          RUNNER_TEMP = os.environ.get("RUNNER_TEMP", "/tmp")
+          GITHUB_OUTPUT = os.environ.get("GITHUB_OUTPUT", "")
+
+          CACHE_DIR = os.path.join(RUNNER_TEMP, "apks-cache")
+          os.makedirs(CACHE_DIR, exist_ok=True)
+          cache_dirty = False
+
+          class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+                  if new_req is None:
+                      return None
+                  old_host = urllib.parse.urlparse(req.full_url).netloc.lower()
+                  new_host = urllib.parse.urlparse(newurl).netloc.lower()
+                  if old_host != new_host:
+                      new_req.remove_header("Authorization")
+                  return new_req
+
+          OPENER = urllib.request.build_opener(SafeRedirectHandler)
+          API_HEADERS = {"Accept": "application/vnd.github+json", "User-Agent": "Galaxy-Store-Bot/5.0"}
+          if TOKEN:
+              API_HEADERS["Authorization"] = f"Bearer {TOKEN}"
+
+          def find_aapt2():
+              found = shutil.which("aapt2") or shutil.which("aapt")
+              if found:
+                  return found
+              roots = [os.environ.get("ANDROID_HOME", ""), os.environ.get("ANDROID_SDK_ROOT", ""), "/usr/local/lib/android/sdk"]
+              cands = []
+              for r in roots:
+                  if r:
+                      cands.extend(glob.glob(os.path.join(r, "build-tools", "*", "aapt2")))
+              return sorted(cands)[-1] if cands else ""
+
+          AAPT2_BIN = find_aapt2()
+
+          def set_output(k, v):
+              if GITHUB_OUTPUT:
+                  with open(GITHUB_OUTPUT, "a", encoding="utf-8") as f:
+                      f.write(f"{k}={v}\n")
+
+          def api_get(url):
+              req = urllib.request.Request(url, headers=API_HEADERS)
+              with OPENER.open(req, timeout=30) as r:
+                  return json.loads(r.read().decode("utf-8"))
+
+          def get_latest_release(repo):
+              try:
+                  return api_get(f"https://api.github.com/repos/{repo}/releases/latest")
+              except urllib.error.HTTPError as e:
+                  if e.code == 404:
+                      rels = api_get(f"https://api.github.com/repos/{repo}/releases?per_page=1")
+                      if isinstance(rels, list) and rels:
+                          return rels[0]
+                  raise
+
+          def is_valid_apk(path, expected_size=0):
+              if not os.path.isfile(path):
+                  return False
+              size = os.path.getsize(path)
+              if size < 1024:
+                  return False
+              if expected_size > 0 and size != expected_size:
+                  return False
+              try:
+                  with zipfile.ZipFile(path, "r") as zf:
+                      names = set(zf.namelist())
+                      return "AndroidManifest.xml" in names and ("classes.dex" in names or any(n.startswith("lib/") for n in names))
+              except (zipfile.BadZipFile, OSError):
+                  return False
+
+          def pick_best_apk(apks):
+              non_debug = [x for x in apks if not re.search(r"(debug|unsigned|unaligned)", x.get("name", ""), re.I)]
+              pool = non_debug or apks
+              prefs = [
+                  r"(universal|release|signed)",
+                  r"arm64[-_]?v8a",
+                  r"armeabi[-_]?v7a"
+              ]
+              for pat in prefs:
+                  m = next((x for x in pool if re.search(pat, x.get("name", ""), re.I)), None)
+                  if m:
+                      return m
+              return pool[0]
+
+          def inspect_apk_manifest(path):
+              info = {"packageName": "", "versionCode": 0, "versionName": "", "minSdk": 0, "permissions": []}
+              if not AAPT2_BIN or not os.path.isfile(path):
+                  return info
+              try:
+                  out = subprocess.check_output([AAPT2_BIN, "dump", "badging", path], text=True, stderr=subprocess.DEVNULL, timeout=20)
+                  m = re.search(r"package:\s+name='([^']+)'\s+versionCode='(\d+)'\s+versionName='([^']*)'", out)
+                  if m:
+                      info["packageName"] = m.group(1).strip()
+                      info["versionCode"] = int(m.group(2))
+                      info["versionName"] = re.sub(r"^v", "", m.group(3).strip(), flags=re.I)
+                  sdk = re.search(r"sdkVersion:'(\d+)'", out)
+                  if sdk:
+                      info["minSdk"] = int(sdk.group(1))
+                  perms = re.findall(r"uses-permission:\s+name='([^']+)'", out)
+                  if perms:
+                      info["permissions"] = list(dict.fromkeys(perms))[:12]
+              except Exception:
+                  pass
+              return info
+
+          def download_verified_apk(asset, dest_path, expected_size=0):
+              tmp_path = dest_path + ".tmp"
+              if os.path.exists(tmp_path):
+                  os.remove(tmp_path)
+              urls_to_try = []
+              if asset.get("url") and TOKEN:
+                  urls_to_try.append((asset["url"], {
+                      "Accept": "application/octet-stream",
+                      "Authorization": f"Bearer {TOKEN}",
+                      "User-Agent": "Galaxy-Store-Bot/5.0"
+                  }))
+              if asset.get("browser_download_url"):
+                  urls_to_try.append((asset["browser_download_url"], {"User-Agent": "Galaxy-Store-Bot/5.0"}))
+              last_err = None
+              for url, hdrs in urls_to_try:
+                  try:
+                      req = urllib.request.Request(url, headers=hdrs)
+                      with OPENER.open(req, timeout=180) as r, open(tmp_path, "wb") as f:
+                          while True:
+                              chunk = r.read(65536)
+                              if not chunk:
+                                  break
+                              f.write(chunk)
+                      if not is_valid_apk(tmp_path, expected_size):
+                          raise ValueError("Invalid APK archive or size mismatch")
+                      os.replace(tmp_path, dest_path)
+                      return
+                  except Exception as e:
+                      last_err = e
+                      if os.path.exists(tmp_path):
+                          os.remove(tmp_path)
+              raise last_err or RuntimeError("Download failed")
+
+          def sha256_file(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(65536), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          def clean_repo(val):
+              val = val.strip().rstrip("/")
+              val = re.sub(r"^https?://github\.com/", "", val, flags=re.I)
+              val = re.sub(r"\.git$", "", val, flags=re.I)
+              parts = [p for p in val.split("/") if p]
+              return f"{parts[0]}/{parts[1]}" if len(parts) == 2 and all(re.match(r"^[\w.-]+$", p) for p in parts) else ""
+
+          def slugify(text):
+              return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "app"
+
+          def norm_ver(v):
+              return re.sub(r"^v", "", str(v or "").strip(), flags=re.I)
+
+          def parse_bilingual_notes(body):
+              hi_lines, en_lines = [], []
+              for raw in (body or "").splitlines():
+                  s = re.sub(r"^#{1,6}\s*|^[-*•]\s*|\*\*(.*?)\*\*|`([^`]*)`|\[([^\]]+)\]\([^)]+\)", lambda m: m.group(1) or m.group(2) or m.group(3) or "", raw.strip()).strip()
+                  if not s or s.startswith("<!--"):
+                      continue
+                  (hi_lines if re.search(r"[\u0900-\u097F]", s) else en_lines).append(s)
+              return hi_lines[:6], en_lines[:6]
+
+          def bind_apk_metadata(app, apk_path, fallback_ver="", ver_changed=False):
+              fname = os.path.basename(apk_path)
+              manifest = inspect_apk_manifest(apk_path)
+              if manifest["packageName"]:
+                  app["packageName"] = manifest["packageName"]
+              if manifest["minSdk"] > 0:
+                  app.setdefault("compatibility", {})["minSdk"] = manifest["minSdk"]
+              if manifest["permissions"]:
+                  app["requiredPermissions"] = manifest["permissions"]
+              m_file = re.search(r"-v([^/]+)\.apk$", fname, flags=re.I)
+              file_ver = norm_ver(m_file.group(1)) if m_file else ""
+              final_ver = manifest["versionName"] or norm_ver(fallback_ver) or file_ver or norm_ver(app.get("versionName")) or "1.0.0"
+              app_id = slugify(app.get("id") or app.get("appName") or "app")
+              expected_fname = f"{app_id}-v{final_ver}.apk"
+              if fname != expected_fname and os.path.dirname(apk_path):
+                  new_path = os.path.join(os.path.dirname(apk_path), expected_fname)
+                  os.replace(apk_path, new_path)
+                  apk_path, fname = new_path, expected_fname
+              app["versionName"] = final_ver
+              prev_code = int(app.get("versionCode") or 0)
+              if manifest["versionCode"] > 0:
+                  app["versionCode"] = manifest["versionCode"]
+              elif ver_changed and prev_code > 0:
+                  app["versionCode"] = prev_code + 1
+              elif prev_code <= 0:
+                  nums = re.findall(r"\d+", final_ver)
+                  app["versionCode"] = int(nums[-1]) if nums else 1
+              app.setdefault("distribution", {})["localApkPath"] = f"./apks/{fname}"
+              app["distribution"]["downloadUrl"] = f"{SITE_BASE_URL}/apks/{fname}"
+              app["distribution"]["fileName"] = fname
+              app.setdefault("verification", {})["fileSizeBytes"] = os.path.getsize(apk_path)
+              app["verification"]["sha256"] = sha256_file(apk_path)
+              return apk_path
+
+          prev_apps_raw = ""
+          if os.path.exists("apps.json"):
+              with open("apps.json", "r", encoding="utf-8") as f:
+                  prev_apps_raw = f.read()
+              try:
+                  catalog = json.loads(prev_apps_raw)
+              except json.JSONDecodeError as e:
+                  print(f"ERROR: apps.json JSON error (Line {e.lineno}, Col {e.colno}): {e.msg}")
+                  sys.exit(1)
+          else:
+              catalog = {"storeName": "Galaxy Store", "apps": []}
+
+          apps = catalog.setdefault("apps", [])
+          for a in apps:
+              if a.get("id") == "nexa-soundbox" and not a.get("githubRepo"):
+                  a["githubRepo"] = "ramkhima051-png/NEXA-SoundBox-"
+
+          if NEW_REPO_RAW:
+              repo_slug = clean_repo(NEW_REPO_RAW)
+              if not repo_slug:
+                  print(f"ERROR: Invalid repo '{NEW_REPO_RAW}'")
+                  sys.exit(1)
+              if NEW_PKG and not re.match(r"^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$", NEW_PKG):
+                  print(f"ERROR: Invalid packageName '{NEW_PKG}'")
+                  sys.exit(1)
+              repo_info = api_get(f"https://api.github.com/repos/{repo_slug}")
+              repo_short = repo_slug.split("/")[1]
+              app_id = slugify(NEW_NAME or repo_short)
+              existing = next((a for a in apps if a.get("githubRepo", "").lower() == repo_slug.lower() or a.get("id") == app_id), None)
+              if existing:
+                  if NEW_PKG: existing["packageName"] = NEW_PKG
+                  if NEW_NAME: existing["appName"] = NEW_NAME
+              else:
+                  desc = str(repo_info.get("description") or "").strip()
+                  apps.append({
+                      "id": app_id, "featured": False,
+                      "appName": NEW_NAME or repo_short.replace("-", " ").strip(),
+                      "packageName": NEW_PKG or f"com.galaxy.{app_id.replace('-', '')}",
+                      "category": NEW_CAT,
+                      "tagline": {"hi": desc or "आधिकारिक Android ऐप", "en": desc or "Official Android app"},
+                      "versionName": "1.0.0", "versionCode": 1, "status": "Active", "rolloutPercentage": 100,
+                      "githubRepo": repo_slug, "iconGradient": ["#38bdf8", "#2563eb"],
+                      "assets": {"iconUrl": "", "screenshots": []}, "compatibility": {"minSdk": 24, "mandatory": False},
+                      "distribution": {}, "verification": {}, "requiredPermissions": [],
+                      "notes": {"hi": ["पहला रिलीज़।"], "en": ["Initial release."]}
+                  })
+
+          for app in apps:
+              app_id = slugify(app.get("id") or app.get("appName") or "app")
+              repo = clean_repo(app.get("githubRepo", ""))
+
+              def restore_from_cache():
+                  existing_name = app.get("distribution", {}).get("fileName", "")
+                  cands = ([os.path.join(CACHE_DIR, existing_name)] if existing_name else []) + sorted(glob.glob(os.path.join(CACHE_DIR, f"{app_id}-v*.apk")), reverse=True)
+                  for cand in cands:
+                      if is_valid_apk(cand):
+                          bind_apk_metadata(app, cand)
+                          return True
+                  app.setdefault("distribution", {}).update({"localApkPath": "", "downloadUrl": "", "fileName": ""})
+                  return False
+
+              if not repo:
+                  restore_from_cache()
+                  continue
+              try:
+                  rel = get_latest_release(repo)
+              except Exception:
+                  restore_from_cache()
+                  continue
+              apks = [x for x in (rel.get("assets") or []) if str(x.get("name", "")).lower().endswith(".apk")]
+              if not apks:
+                  restore_from_cache()
+                  continue
+              best = pick_best_apk(apks)
+              apk_size = int(best.get("size", 0))
+              tag_ver = norm_ver(rel.get("tag_name")) or norm_ver(app.get("versionName")) or "1.0.0"
+              pub_date = str(rel.get("published_at") or "")[:10]
+              cache_path = os.path.join(CACHE_DIR, f"{app_id}-v{tag_ver}.apk")
+
+              if not is_valid_apk(cache_path, apk_size):
+                  try:
+                      download_verified_apk(best, cache_path, apk_size)
+                      cache_dirty = True
+                  except Exception:
+                      restore_from_cache()
+                      continue
+
+              old_ver = norm_ver(app.get("versionName"))
+              old_sha = str(app.get("verification", {}).get("sha256") or "")
+              cache_path = bind_apk_metadata(app, cache_path, fallback_ver=tag_ver, ver_changed=(bool(old_ver) and old_ver != tag_ver))
+
+              for old_f in glob.glob(os.path.join(CACHE_DIR, f"{app_id}-v*.apk")):
+                  if os.path.abspath(old_f) != os.path.abspath(cache_path):
+                      os.remove(old_f)
+                      cache_dirty = True
+
+              new_ver = norm_ver(app.get("versionName"))
+              ver_changed = (bool(old_ver) and old_ver != new_ver) or (bool(old_sha) and old_sha != app["verification"]["sha256"])
+              if ver_changed and old_ver:
+                  app["previousVersion"] = {"versionName": old_ver}
+              if pub_date:
+                  app["releaseDate"] = pub_date
+              hi_notes, en_notes = parse_bilingual_notes(rel.get("body"))
+              notes_obj = app.setdefault("notes", {})
+              if hi_notes: notes_obj["hi"] = hi_notes
+              if en_notes and (ver_changed or not notes_obj.get("en")): notes_obj["en"] = en_notes
+
+          new_apps_raw = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+          with open("apps.json", "w", encoding="utf-8") as f:
+              f.write(new_apps_raw)
+
+          prev_ver_raw, new_ver_raw = "", ""
+          primary = next((a for a in apps if a.get("id") == "nexa-soundbox"), apps[0] if apps else None)
+          if primary and os.path.exists("version.json"):
+              try:
+                  with open("version.json", "r", encoding="utf-8") as f:
+                      prev_ver_raw = f.read()
+                  vjson = json.loads(prev_ver_raw)
+                  vjson["versionName"] = primary.get("versionName", vjson.get("versionName"))
+                  vjson["versionCode"] = primary.get("versionCode", vjson.get("versionCode"))
+                  if primary.get("packageName"): vjson["packageName"] = primary["packageName"]
+                  if primary.get("releaseDate"): vjson["releaseDate"] = primary["releaseDate"]
+                  vjson.setdefault("compatibility", {})["minSdk"] = primary.get("compatibility", {}).get("minSdk", 24)
+                  vjson.setdefault("verification", {})["fileSizeBytes"] = primary.get("verification", {}).get("fileSizeBytes", 0)
+                  vjson["verification"]["sha256"] = primary.get("verification", {}).get("sha256", "")
+                  if primary.get("distribution", {}).get("downloadUrl"):
+                      vjson.setdefault("distribution", {})["directApkUrl"] = primary["distribution"]["downloadUrl"]
+                  new_ver_raw = json.dumps(vjson, ensure_ascii=False, indent=2) + "\n"
+                  with open("version.json", "w", encoding="utf-8") as f:
+                      f.write(new_ver_raw)
+              except Exception:
+                  pass
+
+          metadata_changed = (new_apps_raw != prev_apps_raw) or (bool(new_ver_raw) and new_ver_raw != prev_ver_raw)
+          set_output("cache_dirty", "true" if cache_dirty else "false")
+          set_output("site_changed", "true" if (cache_dirty or metadata_changed) else "false")
+          EOF
+          python3 /tmp/store_bot.py
+
+      - name: Save APK Cache
+        if: steps.bot.outputs.cache_dirty == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/apks-cache
+          key: apks-cache-v4-${{ github.run_id }}
+
+      - name: Commit & Push Metadata (Preserve Manual Edits)
+        env:
+          GH_TOKEN: ${{ secrets.BOT_PAT || secrets.GITHUB_TOKEN }}
+          NEW_APP_REPO: ${{ github.event.inputs.new_app_repo }}
+          NEW_APP_NAME: ${{ github.event.inputs.new_app_name }}
+          NEW_APP_PACKAGE: ${{ github.event.inputs.new_app_package }}
+          NEW_APP_CATEGORY: ${{ github.event.inputs.new_app_category }}
+          SITE_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          git config user.name "Galaxy Store Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          [ -f version.json ] && git add version.json
+          if ! git diff --cached --quiet; then
+            git commit -m "bot: sync latest app metadata"
+            if ! git push origin main; then
+              git fetch origin main
+              git checkout --theirs apps.json version.json 2>/dev/null || true
+              git rebase origin/main || { git rebase --abort; git merge -X ours origin/main -m "bot: merge store metadata"; }
+              python3 /tmp/store_bot.py
+              git add apps.json
+              [ -f version.json ] && git add version.json
+              git diff --cached --quiet || git commit -m "bot: re-sync after conflict"
+              git push origin main
+            fi
+          fi
+
+      - name: Assemble & Verify Deployable Site
+        if: github.event_name != 'schedule' || steps.bot.outputs.site_changed == 'true'
+        run: |
+          SITE_DIR="${{ runner.temp }}/site"
+          CACHE_DIR="${{ runner.temp }}/apks-cache"
+          rm -rf "$SITE_DIR"
+          mkdir -p "$SITE_DIR/apks"
+          cp -f index.html apps.json "$SITE_DIR/"
+          [ -f version.json ] && cp -f version.json "$SITE_DIR/"
+          [ -d assets ] && cp -r assets "$SITE_DIR/assets"
+          python3 - << 'PY'
+          import json, os, shutil, sys
+          site_apks = os.path.join(os.environ["RUNNER_TEMP"], "site", "apks")
+          cache_dir = os.path.join(os.environ["RUNNER_TEMP"], "apks-cache")
+          with open("apps.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          bundled = 0
+          for app in data.get("apps", []):
+              fname = app.get("distribution", {}).get("fileName", "")
+              src = os.path.join(cache_dir, fname) if fname else ""
+              if fname and os.path.isfile(src):
+                  shutil.copy2(src, os.path.join(site_apks, fname))
+                  bundled += 1
+          print(f"Bundled {bundled} APK(s)")
+          if data.get("apps") and bundled == 0:
+              sys.exit(1)
+          PY
+          touch "$SITE_DIR/.nojekyll"
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'schedule' || steps.bot.outputs.site_changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Galaxy Store Artifact
+        if: github.event_name != 'schedule' || steps.bot.outputs.site_changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Deploy Galaxy Store to GitHub Pages
+        if: github.event_name != 'schedule' || steps.bot.outputs.site_changed == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
